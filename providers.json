@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-04T12:49:09.838582Z",
+  "providers": {
+    "esm": {
+      "checks": [
+        {
+          "duration_ms": 774.7,
+          "error_code": null,
+          "message": null,
+          "name": "healthcheck",
+          "passed": true
+        },
+        {
+          "duration_ms": 4564.9,
+          "error_code": null,
+          "message": null,
+          "name": "search",
+          "passed": true
+        },
+        {
+          "duration_ms": 2313.1,
+          "error_code": null,
+          "message": null,
+          "name": "fetch",
+          "passed": true
+        }
+      ],
+      "detecting_fixture": null,
+      "failing_check": null,
+      "kind": "live",
+      "last_checked": "2026-12-04T12:49:07.295672Z",
+      "last_ok": "2026-12-04T12:49:07.295672Z",
+      "manifest_last_verified": "2026-12-04",
+      "note": null,
+      "provider": "esm",
+      "seisgate_version": "0.1.0",
+      "state": "ok"
+    },
+    "peer": {
+      "checks": [
+        {
+          "duration_ms": 0.0,
+          "error_code": null,
+          "message": null,
+          "name": "healthcheck",
+          "passed": true
+        }
+      ],
+      "detecting_fixture": null,
+      "failing_check": null,
+      "kind": "import",
+      "last_checked": "2026-12-04T12:49:07.299364Z",
+      "last_ok": "2026-12-04T12:49:07.299364Z",
+      "manifest_last_verified": "2026-10-22",
+      "note": "import provider, no live endpoint; not live checked",
+      "provider": "peer",
+      "seisgate_version": "0.1.0",
+      "state": "ok"
+    },
+    "tadas": {
+      "checks": [
+        {
+          "duration_ms": 2538.0,
+          "error_code": null,
+          "message": "healthcheck down: tadas request failed: ReadError",
+          "name": "healthcheck",
+          "passed": false
+        }
+      ],
+      "detecting_fixture": null,
+      "failing_check": "healthcheck",
+      "kind": "live",
+      "last_checked": "2026-12-04T12:49:09.838563Z",
+      "last_ok": null,
+      "manifest_last_verified": "2026-10-21",
+      "note": null,
+      "provider": "tadas",
+      "seisgate_version": "0.1.0",
+      "state": "broken"
+    }
+  },
+  "seisgate_version": "0.1.0"
+}
