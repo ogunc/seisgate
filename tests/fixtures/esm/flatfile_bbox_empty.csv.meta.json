@@ -1,0 +1,17 @@
+{
+  "provider": "esm",
+  "name": "flatfile_bbox_empty.csv",
+  "method": "GET",
+  "url": "https://esm-db.eu/esmws/flatfile/1/query?starttime=2023-02-06T01%3A00%3A00&endtime=2023-02-06T02%3A00%3A00&min-magnitude=7.5&max-magnitude=8&min-epicentral-distance=0&max-epicentral-distance=25&min-event-latitude=38&max-event-latitude=39&min-event-longitude=36&max-event-longitude=38",
+  "status": 204,
+  "headers": {
+    "server": "nginx/1.22.1",
+    "date": "Wed, 21 Oct 2026 08:34:13 GMT",
+    "connection": "keep-alive",
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "POST, GET, OPTIONS, HEAD",
+    "access-control-allow-headers": "content-type, Authorization"
+  },
+  "recorded_at": "2026-10-21T08:42:36+00:00",
+  "data": "recorded"
+}

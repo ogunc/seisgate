@@ -1,0 +1,25 @@
+# PEER NGA-West2 ground motion database. An import provider: seisgate never signs in to PEER
+# (sign-in is behind a Cloudflare Turnstile CAPTCHA, docs/providers/peer.md). The user signs in,
+# searches and downloads the time series ZIP in their own browser, then imports the ZIP.
+name: peer
+display_name: PEER NGA-West2
+homepage: https://ngawest2.berkeley.edu
+kind: import
+operations:
+  - import
+auth: none
+auth_required_for: []
+supported_query_fields: []
+# PEER's own download rules, from its home page and /site/troubleshooting (read 2026-10-21).
+# They bind the user's own downloads; seisgate makes none.
+known_limits:
+  - "PEER limits downloads to approximately 200 records every two weeks and 400 every month; abusive downloads result in further restrictions (PEER home page and troubleshooting page)."
+  - "PEER accounts need a university or corporate e-mail address; personal accounts (e.g. Gmail, Yahoo) are not permitted."
+  - "PEER accounts are one-year memberships: after one year the account is disabled and the user registers again."
+  - "After 5 failed password attempts a PEER account is locked for one hour."
+  - "seisgate does not sign in to PEER or download from it: the user downloads the time series ZIP in their own browser and imports it."
+formats:
+  - "peer_zip: the NGA-West2 time series ZIP (_SearchResults.csv plus AT2, VT2, DT2 per component)"
+  - "at2: one PEER AT2 component file (acceleration in g)"
+last_verified: 2026-10-22
+fixtures_dir: tests/fixtures/peer

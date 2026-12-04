@@ -1,0 +1,13 @@
+{
+  "provider": "dummy",
+  "name": "search_limit1.json",
+  "method": "GET",
+  "url": "https://dummy.seisgate.invalid/search?limit=1",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "recorded_at": "2026-10-21T00:00:00+00:00",
+  "synthetic": true,
+  "data": "synthetic"
+}

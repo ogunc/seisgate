@@ -1,0 +1,71 @@
+# Nightly provider health: `seisgate doctor --live` against every real provider (one
+# healthcheck, one smoke search, one smoke fetch each, nothing more), the status file published
+# on the provider-status branch, a summary table, and breakage issues (tools/report_breakage.py).
+# The workflow never pushes main: tools/publish_status.sh pushes the provider-status branch only.
+# Runbook: docs/runbook-provider-change.md
+name: Provider health
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # the provider-status branch
+  issues: write    # breakage issues
+
+concurrency:
+  group: provider-health
+  cancel-in-progress: false
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install .
+      - name: Previous status (keeps last_ok)
+        run: |
+          mkdir -p status
+          if git fetch --quiet --depth=1 origin refs/heads/provider-status 2>/dev/null; then
+            git show FETCH_HEAD:providers.json > status/providers.json || rm -f status/providers.json
+          fi
+      - name: Doctor (live)
+        id: doctor
+        env:
+          # Masked by GitHub; read only through os.environ by seisgate, never echoed.
+          SEISGATE_ESM_EMAIL: ${{ secrets.SEISGATE_ESM_EMAIL }}
+          SEISGATE_ESM_PASSWORD: ${{ secrets.SEISGATE_ESM_PASSWORD }}
+        run: |
+          set +e
+          seisgate doctor --live --out status/providers.json --json
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Upload status file
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: provider-status
+          path: status/providers.json
+          if-no-files-found: warn
+      - name: Summary
+        if: always()
+        run: python -m tools.status_summary status/providers.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to the provider-status branch
+        run: bash tools/publish_status.sh status/providers.json provider-status
+      - name: Breakage issues (open, update, close)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -m tools.report_breakage status/providers.json
+          --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail when a provider is broken
+        if: steps.doctor.outputs.exit_code == '2'
+        run: |
+          echo "a provider is broken: see the summary and docs/runbook-provider-change.md"
+          exit 1

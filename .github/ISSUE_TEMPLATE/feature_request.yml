@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a new operation, provider, route or improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        seisgate does not store credentials, cache or redistribute records, or work around a
+        provider's limits; requests in that direction cannot be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The task you are trying to do and what is missing today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How it could work. For a new provider, link its official data access documentation and terms.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Standards, papers or reference implementations, if relevant.

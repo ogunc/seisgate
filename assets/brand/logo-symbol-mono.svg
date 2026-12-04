@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="seisgate">
+  <path d="M16.5 217 49 217 67.5 179 92.5 225 120 135 149 246 177 172 196 217 291 267M19 300 62 300 82 335 116 267.5 145 375 168.5 302 185 337 201 300.5 291 267" fill="none" stroke="currentColor" stroke-width="15" stroke-miterlimit="10"/>
+  <path d="M210 57 316.5 114 316.5 398 210 455ZM239.5 106 239.5 406 287 381 287 131Z" fill="currentColor"/>
+  <path d="M310.5 266H327C359.5 266 350 192.5 376 192.5C402.5 192.5 402.5 338 431 338C457 338 448 265 478 266H495.5" fill="none" stroke="currentColor" stroke-width="19"/>
+</svg>

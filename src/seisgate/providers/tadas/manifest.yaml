@@ -1,0 +1,26 @@
+# AFAD TADAS (Turkish Accelerometric Database and Analysis System), guest access.
+# Request flow, field meanings and evidence: docs/providers/tadas.md
+name: tadas
+display_name: AFAD TADAS
+homepage: https://tadas.afad.gov.tr
+base_url: https://ivmeservis.afad.gov.tr
+auth: none
+# Only filters verified against the live endpoint (search_small fixture). The distance bounds
+# are epicentral distance (TADAS fromEpicentralDistance/toEpicentralDistance).
+supported_query_fields:
+  - start_time
+  - end_time
+  - min_magnitude
+  - max_magnitude
+  - min_distance_km
+  - max_distance_km
+known_limits:
+  - "Guest access: at most 10 records per download request (TADAS web client warning); seisgate downloads one record per request."
+  - "TADAS publishes no request rate or quota figures; it rejects clients that send too many requests. Refusals are passed through unchanged."
+  - "No server side paging: a search returns every matching row at once."
+# Guest access: at most 10 records (known_limits); selection never fetches more per request.
+fetch_limit: 10
+formats:
+  - "asc2: ZIP with one ESM style ASCII file (DYNA 1.2 header) per component, acceleration in cm/s^2"
+last_verified: 2026-10-21
+fixtures_dir: tests/fixtures/tadas

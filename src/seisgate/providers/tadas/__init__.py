@@ -1,0 +1,1 @@
+"""AFAD TADAS provider adapter."""

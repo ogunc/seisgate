@@ -1,0 +1,22 @@
+{
+  "provider": "tadas",
+  "name": "search_empty.json",
+  "method": "POST",
+  "url": "https://ivmeservis.afad.gov.tr/Waveforms/GetWaveforms",
+  "status": 200,
+  "headers": {
+    "date": "Wed, 21 Oct 2026 08:01:59 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "connection": "keep-alive",
+    "vary": "Origin",
+    "access-control-allow-credentials": "true",
+    "access-control-allow-origin": "https://tadas.afad.gov.tr",
+    "transfer-encoding": "chunked"
+  },
+  "recorded_at": "2026-10-21T08:01:59+00:00",
+  "request_json": {
+    "startDate": "1900-01-01T00:00:00.000Z",
+    "endDate": "1900-01-01T23:59:59.999Z"
+  },
+  "data": "recorded"
+}

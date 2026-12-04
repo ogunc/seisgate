@@ -1,0 +1,20 @@
+# Example provider proving the adapter contract end to end. It has no real upstream: offline
+# tests replay the synthetic fixtures in tests/fixtures/dummy, and live tests skip it.
+name: dummy
+display_name: Dummy (synthetic example provider)
+homepage: https://github.com/ogunc/seisgate
+base_url: https://dummy.seisgate.invalid
+auth: none
+supported_query_fields:
+  - min_magnitude
+  - max_magnitude
+  - station_code
+  - event_id
+  - limit
+known_limits:
+  - "Synthetic provider: no rate limit, at most 100 records per search page."
+formats:
+  - csv
+last_verified: 2026-10-21
+fixtures_dir: tests/fixtures/dummy
+synthetic: true

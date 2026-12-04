@@ -1,0 +1,7 @@
+{
+  "provider": "processing",
+  "name": "psa_verification_set_pyrotd.json",
+  "data": "synthetic",
+  "layout_from": "no provider response: motions of tools/synthetic_motion.py",
+  "reason": "synthetic motions, not derived from any provider record"
+}

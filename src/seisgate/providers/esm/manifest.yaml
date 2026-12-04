@@ -1,0 +1,47 @@
+# ESM, Engineering Strong Motion database (ORFEUS Strong-Motion SMC / INGV).
+# Services, token flow and evidence: docs/providers/esm.md
+name: esm
+display_name: ESM (Engineering Strong Motion database)
+homepage: https://esm-db.eu
+base_url: https://esm-db.eu
+# Search (flatfile service) is open; downloads (eventdata) need the user's ESM account. The
+# user sends, per request, either their ESM e-mail and password (X-Provider-Username and
+# X-Provider-Password) or a token ESM issued (X-Provider-Token: the clearsign text from
+# generate-signed-message, base64 encoded), never both.
+auth: user_credentials_or_token
+auth_required_for:
+  - fetch
+# Filters verified live against the flatfile service (fixtures flatfile_small, flatfile_station,
+# flatfile_vs30_empty, flatfile_bbox_empty). Distances are epicentral distance; the bounding
+# box applies to the event (epicenter); event_id and station_code match as substrings (ESM
+# default contains-string=True).
+supported_query_fields:
+  - start_time
+  - end_time
+  - min_magnitude
+  - max_magnitude
+  - min_distance_km
+  - max_distance_km
+  - min_vs30
+  - max_vs30
+  - station_code
+  - event_id
+  - min_lat
+  - max_lat
+  - min_lon
+  - max_lon
+known_limits:
+  - "eventdata: results are limited to 1000 data (waveforms or response spectra) per single request (ESM documentation and WADL); seisgate downloads one record per request."
+  - "Downloads need the user's ESM account (e-mail and password, turned into a token for that request) or a token ESM issued to the user (valid 30 days, sent base64 encoded in X-Provider-Token); nothing is stored."
+  - "ESM documents no request rate limits or quotas; refusals are passed through unchanged."
+  - "eventdata refuses the documented location=-- for a blank location id (HTTP 400, verified live); seisgate omits location and keeps the blank location files of the download."
+  - "eventdata processing-type defaults to MP (verified live; the WADL's CV is wrong); seisgate always sends the record's processing type."
+  - "Search results include every ESM quality class (BEST, GOOD, BAD, UNDEF; the documented BEST default does not hold); the class is in raw.quality_class and is not filtered."
+  - "flatfile search: no paging and no documented row limit."
+formats:
+  - "dyna_1.2_ascii: ZIP of DYNA 1.2 ASCII files, one per component (eventdata format=ascii)"
+  - "asdf: ASDF/HDF5 volume, the eventdata default (format=hdf5)"
+  - "miniseed: ZIP of MiniSEED files (format=mseed)"
+  - "sac: ZIP of SAC files (format=sac)"
+last_verified: 2026-10-21
+fixtures_dir: tests/fixtures/esm

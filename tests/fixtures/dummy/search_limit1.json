@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "truncated": false,
+  "records": [
+    {
+      "id": "DUMMY-0001",
+      "event_id": "EV-2026-0001",
+      "event_time": "2026-01-15T03:04:05Z",
+      "magnitude": 5.4,
+      "magnitude_type": "Mw",
+      "station": "DMY01",
+      "epi_dist_km": 6.7
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+name: Provider change
+description: A provider (TADAS, ESM, PEER import, ...) stopped working with seisgate.
+labels: [provider-change]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Providers change their websites and services without notice; this report helps us find
+        the adapter that needs repair (docs/runbook-provider-change.md).
+
+        **Do not paste credentials, tokens, cookies or provider record data** (record files,
+        search rows, downloaded archives). The error code and message from seisgate are enough.
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options:
+        - tadas (AFAD TADAS)
+        - esm (ESM)
+        - peer (PEER NGA-West2 import)
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: what-you-did
+    attributes:
+      label: What you did
+      description: The command or API request (with credentials removed), e.g. `seisgate doctor --provider esm --live` or `GET /search/esm?...`.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error code and message from seisgate
+      description: The `code`, `message` and, if present, the fixture name (`ProviderChanged`) from the answer.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date and time (UTC) of the failure
+      placeholder: 2026-12-01 14:30 UTC
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: seisgate version
+      description: Output of `seisgate --version`.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Does the provider's own website work in your browser right now?

@@ -1,0 +1,13 @@
+{
+  "provider": "dummy",
+  "name": "status.json",
+  "method": "GET",
+  "url": "https://dummy.seisgate.invalid/status",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "recorded_at": "2026-10-21T00:00:00+00:00",
+  "synthetic": true,
+  "data": "synthetic"
+}

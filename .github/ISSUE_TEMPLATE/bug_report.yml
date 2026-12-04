@@ -1,0 +1,42 @@
+name: Bug report
+description: seisgate does something wrong (not a provider change; use "Provider change" for that).
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Never paste credentials, tokens or provider record data here;
+        use invented values in examples. Security problems go through the security policy instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what seisgate did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The command, API request or Python code, as small as possible.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error code and message
+      description: The `code` and `message` from seisgate's error answer, or the traceback.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: seisgate version
+      description: Output of `seisgate --version`.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and operating system
+      placeholder: Python 3.12, Ubuntu 24.04 / Windows 11 / macOS 15, or Docker

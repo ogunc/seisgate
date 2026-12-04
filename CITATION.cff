@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  If you use seisgate in your work, please cite it as below. Records retrieved through
+  seisgate belong to their providers and must be cited to them (AFAD, ESM, PEER); see
+  ATTRIBUTION.md for the citations.
+title: seisgate
+abstract: >-
+  Open source Python API and CLI that retrieves strong motion earthquake records from official
+  providers, normalizes them into one canonical record model with provenance, and processes
+  them (units, baseline correction, filtering, intensity measures, response spectra, TBDY 2018
+  selection and amplitude scaling).
+type: software
+authors:
+  - name: seisgate contributors
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/ogunc/seisgate
+url: https://github.com/ogunc/seisgate
+keywords:
+  - earthquake engineering
+  - strong motion
+  - ground motion
+  - response spectrum
+  - TBDY 2018
+references:
+  - type: generic
+    title: Provider data citations (ATTRIBUTION.md)
+    authors:
+      - name: seisgate contributors
+    url: https://github.com/ogunc/seisgate/blob/main/ATTRIBUTION.md
+    notes: >-
+      seisgate redistributes no provider data. Data retrieved through seisgate must be cited to
+      its provider (AFAD TADAS, ESM, PEER NGA-West2) as listed in ATTRIBUTION.md.

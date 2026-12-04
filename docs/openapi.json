@@ -1,0 +1,5193 @@
+{
+  "components": {
+    "schemas": {
+      "AuthType": {
+        "enum": [
+          "none",
+          "user_credentials",
+          "api_token",
+          "user_credentials_or_token"
+        ],
+        "title": "AuthType",
+        "type": "string"
+      },
+      "Candidate": {
+        "properties": {
+          "closeness": {
+            "title": "Closeness",
+            "type": "number"
+          },
+          "epicentral_distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epicentral Distance Km"
+          },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "individual_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Individual Factor"
+          },
+          "magnitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Magnitude"
+          },
+          "misfit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Misfit"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "record_id": {
+            "title": "Record Id",
+            "type": "string"
+          },
+          "station_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Station Code"
+          },
+          "status": {
+            "enum": [
+              "selected",
+              "dropped",
+              "not fetched",
+              "filtered"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "vs30": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vs30"
+          }
+        },
+        "required": [
+          "provider",
+          "record_id",
+          "rank",
+          "closeness",
+          "status"
+        ],
+        "title": "Candidate",
+        "type": "object"
+      },
+      "Check": {
+        "properties": {
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Error dictionary code of the failure (docs/api.md).",
+            "title": "Error Code"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What failed, without credentials.",
+            "title": "Message"
+          },
+          "name": {
+            "description": "healthcheck, search or fetch.",
+            "title": "Name",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "passed",
+          "duration_ms"
+        ],
+        "title": "Check",
+        "type": "object"
+      },
+      "ComplianceReport": {
+        "properties": {
+          "analysis": {
+            "enum": [
+              "2D",
+              "3D"
+            ],
+            "title": "Analysis",
+            "type": "string"
+          },
+          "common_factor_to_pass": {
+            "title": "Common Factor To Pass",
+            "type": "number"
+          },
+          "controlling_period": {
+            "title": "Controlling Period",
+            "type": "number"
+          },
+          "controlling_ratio": {
+            "title": "Controlling Ratio",
+            "type": "number"
+          },
+          "factors": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Factors",
+            "type": "object"
+          },
+          "mean_spectrum": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Mean Spectrum",
+            "type": "array"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "period_range": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Period Range",
+            "type": "array"
+          },
+          "periods": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Periods",
+            "type": "array"
+          },
+          "required_ratio": {
+            "title": "Required Ratio",
+            "type": "number"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/RuleResult"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "insufficient set"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_spectrum": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Target Spectrum",
+            "type": "array"
+          }
+        },
+        "required": [
+          "analysis",
+          "passed",
+          "status",
+          "rules",
+          "period_range",
+          "required_ratio",
+          "controlling_period",
+          "controlling_ratio",
+          "common_factor_to_pass",
+          "factors",
+          "periods",
+          "mean_spectrum",
+          "target_spectrum"
+        ],
+        "title": "ComplianceReport",
+        "type": "object"
+      },
+      "Component": {
+        "description": "Canonical component. The provider's own channel name lives in TimeSeries.original_channel.",
+        "enum": [
+          "H1",
+          "H2",
+          "V"
+        ],
+        "title": "Component",
+        "type": "string"
+      },
+      "ComponentIntensity": {
+        "properties": {
+          "arias": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "cav": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "component": {
+            "$ref": "#/components/schemas/Component"
+          },
+          "d5_75": {
+            "$ref": "#/components/schemas/SignificantDuration"
+          },
+          "d5_95": {
+            "$ref": "#/components/schemas/SignificantDuration"
+          },
+          "original_channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Channel"
+          },
+          "pga": {
+            "$ref": "#/components/schemas/Peak"
+          },
+          "pgd": {
+            "$ref": "#/components/schemas/Peak"
+          },
+          "pgv": {
+            "$ref": "#/components/schemas/Peak"
+          }
+        },
+        "required": [
+          "component",
+          "pga",
+          "pgv",
+          "pgd",
+          "arias",
+          "d5_75",
+          "d5_95",
+          "cav"
+        ],
+        "title": "ComponentIntensity",
+        "type": "object"
+      },
+      "ComponentPeaks": {
+        "properties": {
+          "component": {
+            "$ref": "#/components/schemas/Component"
+          },
+          "original_channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Channel"
+          },
+          "pga": {
+            "$ref": "#/components/schemas/Peak"
+          },
+          "pgd": {
+            "$ref": "#/components/schemas/Peak"
+          },
+          "pgv": {
+            "$ref": "#/components/schemas/Peak"
+          }
+        },
+        "required": [
+          "component",
+          "pga",
+          "pgv",
+          "pgd"
+        ],
+        "title": "ComponentPeaks",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "description": "The JSON body of every error response (docs/api.md#error-dictionary).",
+        "properties": {
+          "code": {
+            "description": "Stable error code, e.g. provider_rate_limited.",
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "description": "What happened in this request.",
+            "title": "Detail",
+            "type": "string"
+          },
+          "error": {
+            "description": "Exception class name (kept from the first API version).",
+            "title": "Error",
+            "type": "string"
+          },
+          "message": {
+            "description": "One line description of the error class.",
+            "title": "Message",
+            "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Provider involved, if any.",
+            "title": "Provider"
+          },
+          "retry_after": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Seconds to wait (rate limits); also the Retry-After header.",
+            "title": "Retry After"
+          },
+          "user_action": {
+            "description": "What the caller can do about it.",
+            "title": "User Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "error",
+          "detail",
+          "user_action"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "description": "Always 'ok' when the API answers.",
+            "examples": [
+              "ok"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "description": "seisgate version.",
+            "examples": [
+              "0.1.0"
+            ],
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "ImportResult": {
+        "properties": {
+          "count": {
+            "description": "Number of records.",
+            "title": "Count",
+            "type": "integer"
+          },
+          "records": {
+            "description": "One canonical Record per record of the archive.",
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "warnings": {
+            "description": "What did not line up in the archive, e.g. records listed in PEER's _SearchResults.csv without files, or AT2 files without a row.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "records",
+          "count"
+        ],
+        "title": "ImportResult",
+        "type": "object"
+      },
+      "IntensityMeasures": {
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentIntensity"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "method": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Method",
+            "type": "object"
+          }
+        },
+        "required": [
+          "components",
+          "method"
+        ],
+        "title": "IntensityMeasures",
+        "type": "object"
+      },
+      "Measure": {
+        "properties": {
+          "units": {
+            "title": "Units",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "units"
+        ],
+        "title": "Measure",
+        "type": "object"
+      },
+      "Peak": {
+        "properties": {
+          "signed_value": {
+            "title": "Signed Value",
+            "type": "number"
+          },
+          "time_s": {
+            "title": "Time S",
+            "type": "number"
+          },
+          "units": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "signed_value",
+          "time_s",
+          "units"
+        ],
+        "title": "Peak",
+        "type": "object"
+      },
+      "PeakValues": {
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentPeaks"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "method": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Method",
+            "type": "object"
+          }
+        },
+        "required": [
+          "components",
+          "method"
+        ],
+        "title": "PeakValues",
+        "type": "object"
+      },
+      "Prefilter": {
+        "additionalProperties": false,
+        "properties": {
+          "end_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "End Time"
+          },
+          "max_distance_km": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Distance Km"
+          },
+          "max_magnitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Magnitude"
+          },
+          "max_vs30": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Vs30"
+          },
+          "min_distance_km": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Distance Km"
+          },
+          "min_magnitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Magnitude"
+          },
+          "min_vs30": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Vs30"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start Time"
+          }
+        },
+        "title": "Prefilter",
+        "type": "object"
+      },
+      "ProcessRequest": {
+        "additionalProperties": false,
+        "description": "Operations applied in order, then the requested outputs.",
+        "properties": {
+          "force": {
+            "default": false,
+            "description": "Repeat a baseline or filter the provider already applied (double processing).",
+            "title": "Force",
+            "type": "boolean"
+          },
+          "operations": {
+            "description": "Operation strings as in the CLI, e.g. 'units:to=g', 'baseline:linear', 'filter:bandpass,0.1,25', 'resample:dt=0.01', 'integrate'.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Operations",
+            "type": "array"
+          },
+          "outputs": {
+            "items": {
+              "enum": [
+                "record",
+                "peaks",
+                "intensity",
+                "spectrum",
+                "at2",
+                "csv"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Outputs",
+            "type": "array"
+          },
+          "spectrum": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpectrumOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "ProcessRequest",
+        "type": "object"
+      },
+      "ProcessResult": {
+        "description": "JSON outputs; each requested output under its own key, provenance always present.",
+        "properties": {
+          "intensity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IntensityMeasures"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "peaks": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeakValues"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessingStep"
+            },
+            "title": "Provenance",
+            "type": "array"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "spectrum": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ResponseSpectrum"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spectrum"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "title": "ProcessResult",
+        "type": "object"
+      },
+      "ProcessingStep": {
+        "description": "One entry of a record's provenance (docs/processing.md#provenance-model).",
+        "properties": {
+          "components": {
+            "description": "Components the step applies to; empty means all.",
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "library": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "e.g. scipy; empty for provider steps",
+            "title": "Library"
+          },
+          "library_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Version"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "operation": {
+            "description": "baseline, filter, units, resample, integrate, ...",
+            "title": "Operation",
+            "type": "string"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "title": "Parameters",
+            "type": "object"
+          },
+          "source": {
+            "$ref": "#/components/schemas/StepSource"
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When seisgate applied it, UTC; empty for provider steps.",
+            "title": "Timestamp"
+          }
+        },
+        "required": [
+          "operation",
+          "source"
+        ],
+        "title": "ProcessingStep",
+        "type": "object"
+      },
+      "ProviderCalls": {
+        "properties": {
+          "fetch": {
+            "default": 0,
+            "title": "Fetch",
+            "type": "integer"
+          },
+          "fetch_budget": {
+            "default": 0,
+            "title": "Fetch Budget",
+            "type": "integer"
+          },
+          "fetch_limit": {
+            "default": 0,
+            "title": "Fetch Limit",
+            "type": "integer"
+          },
+          "search": {
+            "default": 0,
+            "title": "Search",
+            "type": "integer"
+          }
+        },
+        "title": "ProviderCalls",
+        "type": "object"
+      },
+      "ProviderInfo": {
+        "properties": {
+          "auth": {
+            "$ref": "#/components/schemas/AuthType",
+            "description": "none, user_credentials, api_token or user_credentials_or_token."
+          },
+          "auth_required_for": {
+            "description": "Operations (search, fetch) that need the user's credentials or token.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Auth Required For",
+            "type": "array"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "fetch_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Most records one selection may download from it.",
+            "title": "Fetch Limit"
+          },
+          "formats": {
+            "description": "Native file formats the provider returns.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Formats",
+            "type": "array"
+          },
+          "health": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProviderStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The last seisgate doctor result (last_checked, last_ok, checks, failing_check, detecting_fixture); null without a status file entry."
+          },
+          "homepage": {
+            "title": "Homepage",
+            "type": "string"
+          },
+          "kind": {
+            "default": "live",
+            "description": "live (seisgate searches and fetches) or import (the user downloads from the provider and imports the archive; seisgate never contacts it).",
+            "title": "Kind",
+            "type": "string"
+          },
+          "known_limits": {
+            "description": "Limits copied from the provider's documents.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Known Limits",
+            "type": "array"
+          },
+          "last_verified": {
+            "description": "When the adapter was last checked against it.",
+            "format": "date",
+            "title": "Last Verified",
+            "type": "string"
+          },
+          "name": {
+            "description": "Provider name used in every route path.",
+            "title": "Name",
+            "type": "string"
+          },
+          "operations": {
+            "description": "search and fetch for a live provider, import for an import provider.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Operations",
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProviderState",
+            "default": "unknown",
+            "description": "ok, degraded, broken, or unknown when the status file has no entry."
+          },
+          "supported_query_fields": {
+            "description": "SearchQuery fields this provider applies; others are refused with 400.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Query Fields",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "display_name",
+          "homepage",
+          "auth",
+          "auth_required_for",
+          "supported_query_fields",
+          "known_limits",
+          "formats",
+          "last_verified"
+        ],
+        "title": "ProviderInfo",
+        "type": "object"
+      },
+      "ProviderState": {
+        "enum": [
+          "ok",
+          "degraded",
+          "broken",
+          "unknown"
+        ],
+        "title": "ProviderState",
+        "type": "string"
+      },
+      "ProviderStatus": {
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/Check"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "detecting_fixture": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Fixture name from ProviderChanged: re-record into SEISGATE_REAL_FIXTURES_DIR, then regenerate synthetic fixtures.",
+            "title": "Detecting Fixture"
+          },
+          "failing_check": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The check that decided a degraded or broken state.",
+            "title": "Failing Check"
+          },
+          "kind": {
+            "default": "live",
+            "description": "live, or import: no live endpoint, only the healthcheck runs and it is never degraded or broken by a nightly run.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "last_checked": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "UTC; null if never.",
+            "title": "Last Checked"
+          },
+          "last_ok": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "UTC of the last ok state.",
+            "title": "Last Ok"
+          },
+          "manifest_last_verified": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manifest Last Verified"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "e.g. why live checks did not run.",
+            "title": "Note"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "seisgate_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seisgate Version"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ProviderState",
+            "default": "unknown"
+          }
+        },
+        "required": [
+          "provider"
+        ],
+        "title": "ProviderStatus",
+        "type": "object"
+      },
+      "Record": {
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/TimeSeries"
+            },
+            "minItems": 1,
+            "title": "Components",
+            "type": "array"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/RecordMetadata"
+          },
+          "processing": {
+            "description": "Provenance, oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/ProcessingStep"
+            },
+            "title": "Processing",
+            "type": "array"
+          },
+          "provider_series": {
+            "description": "Velocity and displacement series the provider delivered with the acceleration (PEER VT2 and DT2), as delivered. They describe the unprocessed record, so every processing operation drops them.",
+            "items": {
+              "$ref": "#/components/schemas/TimeSeries"
+            },
+            "title": "Provider Series",
+            "type": "array"
+          }
+        },
+        "required": [
+          "metadata",
+          "components"
+        ],
+        "title": "Record",
+        "type": "object"
+      },
+      "RecordMetadata": {
+        "description": "Provider independent description of one record (event + station + recording).",
+        "properties": {
+          "epicentral_distance_km": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epicentral Distance Km"
+          },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "event_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Origin time, UTC.",
+            "title": "Event Time"
+          },
+          "hypocenter_depth_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hypocenter Depth Km"
+          },
+          "hypocenter_lat": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hypocenter Lat"
+          },
+          "hypocenter_lon": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hypocenter Lon"
+          },
+          "hypocentral_distance_km": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hypocentral Distance Km"
+          },
+          "instrument_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instrument Type"
+          },
+          "magnitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Magnitude"
+          },
+          "magnitude_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Magnitude Type"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_record_id": {
+            "title": "Provider Record Id",
+            "type": "string"
+          },
+          "raw": {
+            "additionalProperties": true,
+            "description": "Provider fields that the canonical model does not cover.",
+            "title": "Raw",
+            "type": "object"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When seisgate fetched it, UTC.",
+            "title": "Retrieved At"
+          },
+          "rjb_km": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rjb Km"
+          },
+          "rrup_km": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rrup Km"
+          },
+          "site_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Site class string as the provider gives it.",
+            "title": "Site Class"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "station_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Station Code"
+          },
+          "station_lat": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Station Lat"
+          },
+          "station_lon": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Station Lon"
+          },
+          "station_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Station Name"
+          },
+          "vs30": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "m/s",
+            "title": "Vs30"
+          }
+        },
+        "required": [
+          "provider",
+          "provider_record_id"
+        ],
+        "title": "RecordMetadata",
+        "type": "object"
+      },
+      "ResponseSpectrum": {
+        "properties": {
+          "acceleration_units": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "component": {
+            "$ref": "#/components/schemas/Component"
+          },
+          "damping": {
+            "title": "Damping",
+            "type": "number"
+          },
+          "displacement_units": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "input_units": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "original_channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Channel"
+          },
+          "periods": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Periods",
+            "type": "array"
+          },
+          "psa": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Psa",
+            "type": "array"
+          },
+          "psv": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Psv",
+            "type": "array"
+          },
+          "sa": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Sa",
+            "type": "array"
+          },
+          "sd": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Sd",
+            "type": "array"
+          },
+          "step": {
+            "$ref": "#/components/schemas/ProcessingStep"
+          },
+          "sv": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Sv",
+            "type": "array"
+          },
+          "velocity_units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "component",
+          "periods",
+          "damping",
+          "sd",
+          "sv",
+          "sa",
+          "psv",
+          "psa",
+          "input_units",
+          "acceleration_units",
+          "velocity_units",
+          "displacement_units",
+          "step"
+        ],
+        "title": "ResponseSpectrum",
+        "type": "object"
+      },
+      "RuleResult": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "passed",
+          "detail"
+        ],
+        "title": "RuleResult",
+        "type": "object"
+      },
+      "ScaleFactor": {
+        "properties": {
+          "factor": {
+            "title": "Factor",
+            "type": "number"
+          },
+          "method": {
+            "enum": [
+              "lsq",
+              "linear"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "misfit": {
+            "title": "Misfit",
+            "type": "number"
+          },
+          "n_periods": {
+            "title": "N Periods",
+            "type": "integer"
+          },
+          "period_range": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Period Range",
+            "type": "array"
+          },
+          "srss": {
+            "default": false,
+            "title": "Srss",
+            "type": "boolean"
+          },
+          "target_ratio": {
+            "default": 1.0,
+            "title": "Target Ratio",
+            "type": "number"
+          }
+        },
+        "required": [
+          "factor",
+          "misfit",
+          "method",
+          "period_range",
+          "n_periods"
+        ],
+        "title": "ScaleFactor",
+        "type": "object"
+      },
+      "ScaleRequest": {
+        "additionalProperties": false,
+        "description": "A record (uploaded Record JSON, AT2 text, or provider and record_id) and a target.",
+        "properties": {
+          "analysis": {
+            "default": "2D",
+            "enum": [
+              "2D",
+              "3D"
+            ],
+            "title": "Analysis",
+            "type": "string"
+          },
+          "at2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At2"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Component"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "2D: the component to scale; default the first horizontal"
+          },
+          "method": {
+            "default": "lsq",
+            "enum": [
+              "lsq",
+              "linear"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "output": {
+            "default": "factor",
+            "enum": [
+              "factor",
+              "record",
+              "at2"
+            ],
+            "title": "Output",
+            "type": "string"
+          },
+          "period_range": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Range"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
+          "target": {
+            "$ref": "#/components/schemas/TargetParameters"
+          },
+          "tp": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tp"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "ScaleRequest",
+        "type": "object"
+      },
+      "ScaleResponse": {
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scale": {
+            "$ref": "#/components/schemas/ScaleFactor"
+          },
+          "target": {
+            "additionalProperties": true,
+            "title": "Target",
+            "type": "object"
+          }
+        },
+        "required": [
+          "scale",
+          "target",
+          "components"
+        ],
+        "title": "ScaleResponse",
+        "type": "object"
+      },
+      "Scenario": {
+        "additionalProperties": false,
+        "description": "The design scenario candidates are ranked against; defaults to the prefilter midpoints.",
+        "properties": {
+          "distance_km": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Distance Km"
+          },
+          "magnitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Magnitude"
+          },
+          "vs30": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Vs30"
+          }
+        },
+        "title": "Scenario",
+        "type": "object"
+      },
+      "SearchResult": {
+        "properties": {
+          "provider_notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Provider Notes",
+            "type": "array"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/RecordMetadata"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Total matches if the provider reports it.",
+            "title": "Total"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "title": "SearchResult",
+        "type": "object"
+      },
+      "SelectRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis": {
+            "default": "3D",
+            "enum": [
+              "2D",
+              "3D"
+            ],
+            "title": "Analysis",
+            "type": "string"
+          },
+          "download": {
+            "anyOf": [
+              {
+                "const": "at2",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "'at2': a ZIP of the scaled records (in g) with manifest.json",
+            "title": "Download"
+          },
+          "factor_bounds": {
+            "default": [
+              0.25,
+              4.0
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Factor Bounds",
+            "type": "array"
+          },
+          "fetch_budget": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Records fetched per provider; default and maximum: the provider's limit.",
+            "title": "Fetch Budget"
+          },
+          "max_per_event": {
+            "default": 3,
+            "minimum": 1,
+            "title": "Max Per Event",
+            "type": "integer"
+          },
+          "method": {
+            "default": "lsq",
+            "enum": [
+              "lsq",
+              "linear"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "period_range": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period Range"
+          },
+          "prefilter": {
+            "$ref": "#/components/schemas/Prefilter"
+          },
+          "providers": {
+            "description": "Live providers to search and fetch from; may be empty when the request carries uploaded records (POST /select multipart, seisgate select --records).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Providers",
+            "type": "array"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/Scenario"
+          },
+          "set_size": {
+            "default": 11,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Set Size",
+            "type": "integer"
+          },
+          "target": {
+            "$ref": "#/components/schemas/TargetParameters"
+          },
+          "tp": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "dominant period Tp, s",
+            "title": "Tp"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "SelectRequest",
+        "type": "object"
+      },
+      "SelectedRecord": {
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "epicentral_distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epicentral Distance Km"
+          },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "final_factor": {
+            "title": "Final Factor",
+            "type": "number"
+          },
+          "individual_factor": {
+            "title": "Individual Factor",
+            "type": "number"
+          },
+          "magnitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Magnitude"
+          },
+          "misfit": {
+            "title": "Misfit",
+            "type": "number"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "record_id": {
+            "title": "Record Id",
+            "type": "string"
+          },
+          "station_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Station Code"
+          },
+          "within_bounds": {
+            "title": "Within Bounds",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "provider",
+          "record_id",
+          "components",
+          "individual_factor",
+          "final_factor",
+          "misfit",
+          "within_bounds"
+        ],
+        "title": "SelectedRecord",
+        "type": "object"
+      },
+      "SelectionResult": {
+        "properties": {
+          "analysis": {
+            "enum": [
+              "2D",
+              "3D"
+            ],
+            "title": "Analysis",
+            "type": "string"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "common_factor": {
+            "title": "Common Factor",
+            "type": "number"
+          },
+          "compliance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComplianceReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "period_range": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Period Range",
+            "type": "array"
+          },
+          "provider_calls": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ProviderCalls"
+            },
+            "title": "Provider Calls",
+            "type": "object"
+          },
+          "provider_errors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Provider Errors",
+            "type": "array"
+          },
+          "selected": {
+            "items": {
+              "$ref": "#/components/schemas/SelectedRecord"
+            },
+            "title": "Selected",
+            "type": "array"
+          },
+          "set_size": {
+            "title": "Set Size",
+            "type": "integer"
+          },
+          "spectra_steps": {
+            "description": "provenance of every spectrum computed (P4 steps)",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Spectra Steps",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "insufficient set"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "additionalProperties": true,
+            "title": "Target",
+            "type": "object"
+          }
+        },
+        "required": [
+          "analysis",
+          "target",
+          "period_range",
+          "set_size",
+          "status",
+          "selected",
+          "common_factor",
+          "compliance",
+          "candidates",
+          "provider_calls",
+          "provider_errors",
+          "notes"
+        ],
+        "title": "SelectionResult",
+        "type": "object"
+      },
+      "SignificantDuration": {
+        "properties": {
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "end_s": {
+            "title": "End S",
+            "type": "number"
+          },
+          "hi": {
+            "title": "Hi",
+            "type": "number"
+          },
+          "lo": {
+            "title": "Lo",
+            "type": "number"
+          },
+          "start_s": {
+            "title": "Start S",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lo",
+          "hi",
+          "start_s",
+          "end_s",
+          "duration_s"
+        ],
+        "title": "SignificantDuration",
+        "type": "object"
+      },
+      "SpectrumOptions": {
+        "additionalProperties": false,
+        "properties": {
+          "damping": {
+            "default": 0.05,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "Damping",
+            "type": "number"
+          },
+          "input_interpolation": {
+            "default": "bandlimited",
+            "description": "The input between its samples: bandlimited or linear (exact only).",
+            "enum": [
+              "bandlimited",
+              "linear"
+            ],
+            "title": "Input Interpolation",
+            "type": "string"
+          },
+          "method": {
+            "default": "exact",
+            "description": "exact (Nigam and Jennings, piecewise linear acceleration) or newmark (average acceleration; less accurate where the spectrum is steep).",
+            "enum": [
+              "exact",
+              "newmark"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "periods": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Periods in s; default grid (110 periods, 0.01-10 s) if empty.",
+            "title": "Periods"
+          }
+        },
+        "title": "SpectrumOptions",
+        "type": "object"
+      },
+      "StepSource": {
+        "enum": [
+          "provider",
+          "seisgate"
+        ],
+        "title": "StepSource",
+        "type": "string"
+      },
+      "TargetParameters": {
+        "additionalProperties": false,
+        "description": "TBDY 2018 spectrum from SDS and SD1, or from SS, S1 and site class; or a user spectrum.",
+        "properties": {
+          "ordinates": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "user spectrum ordinates",
+            "title": "Ordinates"
+          },
+          "periods": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "user spectrum periods, s",
+            "title": "Periods"
+          },
+          "s1": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S1"
+          },
+          "sd1": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sd1"
+          },
+          "sds": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sds"
+          },
+          "site_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Class"
+          },
+          "ss": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ss"
+          },
+          "tl": {
+            "default": 6.0,
+            "description": "TBDY 2018 2.3.4.1 fixes TL = 6 s.",
+            "exclusiveMinimum": 0.0,
+            "title": "Tl",
+            "type": "number"
+          },
+          "units": {
+            "default": "g",
+            "description": "units of the user spectrum ordinates",
+            "title": "Units",
+            "type": "string"
+          }
+        },
+        "title": "TargetParameters",
+        "type": "object"
+      },
+      "TargetSpectrumRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "periods": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Periods in s; default: T = 0 plus the 110 period default grid.",
+            "title": "Periods"
+          },
+          "target": {
+            "$ref": "#/components/schemas/TargetParameters"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "TargetSpectrumRequest",
+        "type": "object"
+      },
+      "TargetSpectrumResponse": {
+        "properties": {
+          "horizontal": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Horizontal",
+            "type": "array"
+          },
+          "periods": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Periods",
+            "type": "array"
+          },
+          "target": {
+            "additionalProperties": true,
+            "title": "Target",
+            "type": "object"
+          },
+          "units": {
+            "const": "g",
+            "default": "g",
+            "title": "Units",
+            "type": "string"
+          },
+          "vertical": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "TBDY 2018 2.3.5; null beyond TLD, absent for user spectra",
+            "title": "Vertical"
+          },
+          "vertical_target": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vertical Target"
+          }
+        },
+        "required": [
+          "target",
+          "periods",
+          "horizontal"
+        ],
+        "title": "TargetSpectrumResponse",
+        "type": "object"
+      },
+      "TimeSeries": {
+        "description": "One component of a record, sampled at constant dt. Providers deliver acceleration;\nintegration (seisgate.processing.integrate) yields velocity and displacement series.",
+        "properties": {
+          "component": {
+            "$ref": "#/components/schemas/Component"
+          },
+          "dt": {
+            "description": "Sampling interval in seconds.",
+            "exclusiveMinimum": 0.0,
+            "title": "Dt",
+            "type": "number"
+          },
+          "original_channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Channel name exactly as the provider labels it (e.g. HNE, N-S).",
+            "title": "Original Channel"
+          },
+          "units": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "dt",
+          "values",
+          "units",
+          "component"
+        ],
+        "title": "TimeSeries",
+        "type": "object"
+      },
+      "Units": {
+        "description": "Sample units. Converting is one explicit operation (seisgate.processing.units.convert);\nnothing converts implicitly. gal is an alias of cm/s2.",
+        "enum": [
+          "g",
+          "m/s2",
+          "cm/s2",
+          "gal",
+          "m/s",
+          "cm/s",
+          "m",
+          "cm"
+        ],
+        "title": "Units",
+        "type": "string"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "seisgate retrieves strong motion earthquake records from official providers (AFAD TADAS, ESM) on your parameters, normalizes them into one canonical record model with provenance, and processes them: units, baseline, filter, resampling, intensity measures, response spectra, and TBDY 2018 record selection and amplitude scaling.\n\n**A free API, not free data.** Provider credentials are supplied per request (X-Provider-Username, X-Provider-Password, X-Provider-Token), used for that request only and never stored. Provider limits and refusals are passed through unchanged and never retried; no record file is cached.\n\nEvery error has a stable `code`; see the error dictionary in docs/api.md.",
+    "license": {
+      "identifier": "MIT",
+      "name": "MIT"
+    },
+    "title": "seisgate",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Answers when the API process is up. It does not call any provider; provider status is listed by GET /providers. Used by the Docker HEALTHCHECK.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "ok",
+                  "version": "0.1.0"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Success."
+          }
+        },
+        "summary": "Service health",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/import/{provider}": {
+      "post": {
+        "description": "Turns an archive you downloaded yourself into canonical Records. For PEER (kind import): sign in at ngawest2.berkeley.edu in your browser, search, download the time series ZIP, and upload it unchanged, as the body (application/zip) or as the 'file' part of a multipart form. seisgate never signs in to PEER or downloads from it; PEER's own download limits (about 200 records per two weeks, 400 per month) apply to your account. Each record has its three acceleration components in g, PEER's velocity and displacement as provider_series, and PEER's processing as provider steps. warnings list records of _SearchResults.csv without files and files without a row. No provider is called. Uploads above max_upload_bytes are refused with 413; archives that unpack to more than max_import_uncompressed_bytes with 400 limit_exceeded.",
+        "operationId": "import_archive_import__provider__post",
+        "parameters": [
+          {
+            "description": "An import provider.",
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "description": "An import provider.",
+              "examples": [
+                "peer"
+              ],
+              "title": "Provider",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/zip": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            },
+            "multipart/form-data": {
+              "example": {
+                "file": "(binary: UnscaledAccRecord12345.zip)"
+              },
+              "schema": {
+                "properties": {
+                  "file": {
+                    "description": "The archive, e.g. PEER's time series ZIP",
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "count": 1,
+                  "records": [
+                    {
+                      "components": [
+                        {
+                          "component": "H1",
+                          "dt": 0.005,
+                          "original_channel": "44",
+                          "units": "g",
+                          "values": [
+                            0.0,
+                            1.1e-05,
+                            "..."
+                          ]
+                        }
+                      ],
+                      "metadata": {
+                        "event_id": "Synthetic Event-01",
+                        "magnitude": 6.6,
+                        "provider": "peer",
+                        "provider_record_id": "20",
+                        "raw": {
+                          "lowest_usable_frequency_hz": 0.25,
+                          "mechanism": "strike slip",
+                          "rsn": 20,
+                          "year": "2001"
+                        },
+                        "rjb_km": 12.5,
+                        "rrup_km": 14.25,
+                        "station_name": "Synthetic Station A",
+                        "vs30": 360.0
+                      },
+                      "processing": [
+                        {
+                          "operation": "baseline",
+                          "parameters": {
+                            "method": "NGA-West2 processing",
+                            "processed_by": "PEER"
+                          },
+                          "source": "provider"
+                        },
+                        {
+                          "note": "processed by PEER, filter corners per record in flatfile; lowest usable frequency = 0.25 Hz",
+                          "operation": "filter",
+                          "source": "provider"
+                        }
+                      ],
+                      "provider_series": [
+                        {
+                          "component": "H1",
+                          "dt": 0.005,
+                          "units": "cm/s",
+                          "values": [
+                            "..."
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "warnings": [
+                    "RSN 57 is in _SearchResults.csv but has no files"
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResult"
+                }
+              }
+            },
+            "description": "The imported records."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "import_invalid",
+                  "detail": "An uploaded archive is not one the import provider can read: not a ZIP, or a ZIP",
+                  "error": "ImportInvalid",
+                  "message": "Archive cannot be imported",
+                  "provider": "tadas",
+                  "user_action": "Upload the archive exactly as the provider's site delivered it (for PEER: the time series ZIP with _SearchResults.csv and the AT2 files), not repacked or extracted."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `import_invalid`, `unsupported_parameter`, `processing_error`, `limit_exceeded` (docs/api.md#error-dictionary)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_not_found",
+                  "detail": "Unknown provider name (a seisgate level error, not an upstream one).",
+                  "error": "ProviderNotFound",
+                  "message": "Unknown provider",
+                  "user_action": "Use a provider name from GET /providers."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_not_found` (docs/api.md#error-dictionary)."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "payload_too_large",
+                  "detail": "A request body or upload above the documented size limit.",
+                  "error": "PayloadTooLarge",
+                  "message": "Request body or upload too large",
+                  "user_action": "Send a smaller body or file (see docs/api.md, Guards and limits)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `payload_too_large` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_changed",
+                  "detail": "The provider's response no longer matches what the adapter expects.",
+                  "error": "ProviderChanged",
+                  "message": "Provider response format changed",
+                  "provider": "tadas",
+                  "user_action": "seisgate's adapter for this provider needs an update; report it with the detail (it names the fixture that detects the change)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_changed` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "Import an archive downloaded from an import provider",
+        "tags": [
+          "import"
+        ]
+      }
+    },
+    "/process": {
+      "post": {
+        "description": "Processes a record you upload instead of fetching one: a JSON body with 'record' (canonical Record JSON) or 'at2' (PEER AT2 text) plus the ProcessRequest fields, or multipart with a 'file' part (.AT2, Record JSON, or a PEER time series .zip with a 'record_id' part naming the RSN to process) and an optional 'request' part (ProcessRequest as JSON text). The result reports provider 'upload' (the original provider stays in raw.original_provider). No provider is called. Uploads above the documented limit are refused with 413 payload_too_large.",
+        "operationId": "process_upload_process_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "at2": "PEER NGA STRONG MOTION DATABASE RECORD\nXX 9901, 02/06/2023, HNN\nACCELERATION TIME SERIES IN UNITS OF G\nNPTS=     3, DT=   .0100 SEC\n   .1234567E-02  -.2345678E-02   .3456789E-02\n",
+                "operations": [
+                  "baseline:linear"
+                ],
+                "outputs": [
+                  "peaks",
+                  "intensity"
+                ]
+              },
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ProcessRequest"
+                  },
+                  {
+                    "properties": {
+                      "at2": {
+                        "description": "AT2 file text",
+                        "type": "string"
+                      },
+                      "record": {
+                        "$ref": "#/components/schemas/Record"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "multipart/form-data": {
+              "example": {
+                "file": "(binary: xx9901_hnn.AT2)",
+                "request": "{\"operations\": [\"units:to=cm/s2\"], \"outputs\": [\"spectrum\"]}"
+              },
+              "schema": {
+                "properties": {
+                  "file": {
+                    "description": "PEER .AT2 file, Record JSON file, or PEER time series .zip",
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "record_id": {
+                    "description": "With a .zip: the record to process (PEER: the RSN); optional when the ZIP holds one record",
+                    "type": "string"
+                  },
+                  "request": {
+                    "description": "ProcessRequest as JSON text (optional)",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "peaks": {
+                    "components": [
+                      {
+                        "component": "H1",
+                        "pga": {
+                          "signed_value": 0.4782,
+                          "time_s": 21.44,
+                          "units": "g",
+                          "value": 0.4782
+                        }
+                      }
+                    ]
+                  },
+                  "provenance": [
+                    {
+                      "operation": "baseline",
+                      "parameters": {
+                        "method": "BASELINE REMOVED"
+                      },
+                      "source": "provider"
+                    },
+                    {
+                      "library": "numpy",
+                      "library_version": "2.5.4",
+                      "operation": "units",
+                      "parameters": {
+                        "from": [
+                          "cm/s2"
+                        ],
+                        "to": "g"
+                      },
+                      "source": "seisgate"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessResult"
+                }
+              },
+              "application/zip": {},
+              "text/csv": {},
+              "text/plain": {
+                "description": "one PEER AT2 file"
+              }
+            },
+            "description": "JSON outputs (one key per output, provenance always present), or the requested file(s): one AT2 or CSV file, or a ZIP when there are several files or files plus JSON outputs (result.json). File downloads carry the provenance in the X-Seisgate-Provenance header."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "processing_error",
+                  "detail": "A processing request that cannot be carried out as asked (wrong units, bad parameters).",
+                  "error": "ProcessingError",
+                  "message": "Processing request cannot be carried out",
+                  "user_action": "Correct the request as the detail explains."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `processing_error`, `already_processed`, `unsupported_parameter`, `limit_exceeded`, `import_invalid` (docs/api.md#error-dictionary)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "record_not_found",
+                  "detail": "The provider has no record with this id.",
+                  "error": "RecordNotFound",
+                  "message": "Record not found",
+                  "provider": "tadas",
+                  "user_action": "Check the record id; ids come from the provider's search (GET /search/{provider})."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `record_not_found` (docs/api.md#error-dictionary)."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "payload_too_large",
+                  "detail": "A request body or upload above the documented size limit.",
+                  "error": "PayloadTooLarge",
+                  "message": "Request body or upload too large",
+                  "user_action": "Send a smaller body or file (see docs/api.md, Guards and limits)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `payload_too_large` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_changed",
+                  "detail": "The provider's response no longer matches what the adapter expects.",
+                  "error": "ProviderChanged",
+                  "message": "Provider response format changed",
+                  "provider": "tadas",
+                  "user_action": "seisgate's adapter for this provider needs an update; report it with the detail (it names the fixture that detects the change)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_changed` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "Process an uploaded record",
+        "tags": [
+          "process"
+        ]
+      }
+    },
+    "/process/{provider}/{record_id}": {
+      "post": {
+        "description": "Fetches one record through the provider (credentials from the X-Provider-* headers, used for this request only), applies the operations in order (CLI syntax, e.g. 'units:to=g', 'baseline:linear', 'filter:bandpass,0.1,25', 'resample:dt=0.01', 'integrate') and returns the requested outputs. Baseline and filter refuse to repeat what the provider already did unless force is true (already_processed). One provider download per call; its limits and refusals pass through unchanged.",
+        "operationId": "process_provider_record_process__provider___record_id__post",
+        "parameters": [
+          {
+            "description": "Provider name.",
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "description": "Provider name.",
+              "examples": [
+                "tadas"
+              ],
+              "title": "Provider",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Record id from the provider's search.",
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "description": "Record id from the provider's search.",
+              "examples": [
+                "20230206013000_9901"
+              ],
+              "title": "Record Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-username",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Username"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-password",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Password"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "at2": {
+                  "summary": "AT2 download (ZIP of 3 files)",
+                  "value": {
+                    "operations": [
+                      "units:to=g"
+                    ],
+                    "outputs": [
+                      "at2"
+                    ]
+                  }
+                },
+                "units_filter_spectrum": {
+                  "summary": "Convert to g, detrend, band-pass (forced), peaks and spectrum",
+                  "value": {
+                    "force": true,
+                    "operations": [
+                      "units:to=g",
+                      "baseline:linear",
+                      "filter:bandpass,0.1,25"
+                    ],
+                    "outputs": [
+                      "record",
+                      "peaks",
+                      "spectrum"
+                    ],
+                    "spectrum": {
+                      "damping": 0.05,
+                      "periods": [
+                        0.1,
+                        0.2,
+                        0.5,
+                        1.0,
+                        2.0
+                      ]
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/ProcessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "peaks": {
+                    "components": [
+                      {
+                        "component": "H1",
+                        "pga": {
+                          "signed_value": 0.4782,
+                          "time_s": 21.44,
+                          "units": "g",
+                          "value": 0.4782
+                        }
+                      }
+                    ]
+                  },
+                  "provenance": [
+                    {
+                      "operation": "baseline",
+                      "parameters": {
+                        "method": "BASELINE REMOVED"
+                      },
+                      "source": "provider"
+                    },
+                    {
+                      "library": "numpy",
+                      "library_version": "2.5.4",
+                      "operation": "units",
+                      "parameters": {
+                        "from": [
+                          "cm/s2"
+                        ],
+                        "to": "g"
+                      },
+                      "source": "seisgate"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessResult"
+                }
+              },
+              "application/zip": {},
+              "text/csv": {},
+              "text/plain": {
+                "description": "one PEER AT2 file"
+              }
+            },
+            "description": "JSON outputs (one key per output, provenance always present), or the requested file(s): one AT2 or CSV file, or a ZIP when there are several files or files plus JSON outputs (result.json). File downloads carry the provenance in the X-Seisgate-Provenance header."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "unsupported_parameter",
+                  "detail": "A query field or option the provider (or seisgate) does not support.",
+                  "error": "UnsupportedParameter",
+                  "message": "Unsupported parameter",
+                  "provider": "tadas",
+                  "user_action": "Remove the parameter, or use one listed in GET /providers/{name} (supported_query_fields)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `unsupported_parameter`, `processing_error`, `already_processed`, `limit_exceeded` (docs/api.md#error-dictionary)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_auth_required",
+                  "detail": "The provider needs the user's credentials for this operation and none were sent.",
+                  "error": "ProviderAuthRequired",
+                  "message": "Provider credentials required",
+                  "provider": "tadas",
+                  "user_action": "Send your own provider account with this request: X-Provider-Username and X-Provider-Password, or X-Provider-Token where the provider accepts one."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_auth_required`, `provider_auth_failed` (docs/api.md#error-dictionary)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_not_found",
+                  "detail": "Unknown provider name (a seisgate level error, not an upstream one).",
+                  "error": "ProviderNotFound",
+                  "message": "Unknown provider",
+                  "user_action": "Use a provider name from GET /providers."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_not_found`, `record_not_found`, `record_not_downloadable` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_rate_limited",
+                  "detail": "The provider refused the request because of its rate limit or quota (HTTP 429).",
+                  "error": "ProviderRateLimited",
+                  "message": "Provider rate limit reached",
+                  "provider": "tadas",
+                  "retry_after": 30.0,
+                  "user_action": "Wait at least retry_after seconds (the Retry-After header) before asking this provider again; seisgate never retries a refusal."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_rate_limited` (docs/api.md#error-dictionary)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_unavailable",
+                  "detail": "The provider is unreachable, timed out or answered a server error (5xx).",
+                  "error": "ProviderUnavailable",
+                  "message": "Provider unavailable",
+                  "provider": "tadas",
+                  "user_action": "The provider is down or slow; try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_unavailable`, `provider_changed` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "Fetch and process a provider record",
+        "tags": [
+          "process"
+        ]
+      }
+    },
+    "/providers": {
+      "get": {
+        "description": "Every registered provider with its kind (live, or import: records the user downloaded from the provider and imports), its authentication model (per request, never stored), the SearchQuery fields it supports, its documented limits (including the selection fetch limit), when its adapter was last verified, and its status from the last `seisgate doctor` run (the status file; `unknown` without one). Makes no provider request.",
+        "operationId": "providers_providers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "auth": "none",
+                    "auth_required_for": [],
+                    "display_name": "AFAD TADAS",
+                    "fetch_limit": 10,
+                    "formats": [
+                      "asc2: ZIP with one ESM style ASCII file per component"
+                    ],
+                    "health": {
+                      "checks": [
+                        {
+                          "duration_ms": 589.0,
+                          "name": "healthcheck",
+                          "passed": true
+                        },
+                        {
+                          "duration_ms": 1048.0,
+                          "name": "search",
+                          "passed": true
+                        },
+                        {
+                          "duration_ms": 3756.0,
+                          "name": "fetch",
+                          "passed": true
+                        }
+                      ],
+                      "kind": "live",
+                      "last_checked": "2026-10-21T03:17:42Z",
+                      "last_ok": "2026-10-21T03:17:42Z",
+                      "manifest_last_verified": "2026-10-21",
+                      "provider": "tadas",
+                      "seisgate_version": "0.1.0",
+                      "state": "ok"
+                    },
+                    "homepage": "https://tadas.afad.gov.tr",
+                    "kind": "live",
+                    "known_limits": [
+                      "Guest access: at most 10 records per download request ..."
+                    ],
+                    "last_verified": "2026-10-21",
+                    "name": "tadas",
+                    "operations": [
+                      "search",
+                      "fetch"
+                    ],
+                    "status": "ok",
+                    "supported_query_fields": [
+                      "start_time",
+                      "end_time",
+                      "min_magnitude",
+                      "max_magnitude",
+                      "min_distance_km",
+                      "max_distance_km"
+                    ]
+                  }
+                ],
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProviderInfo"
+                  },
+                  "title": "Response Providers Providers Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Success."
+          }
+        },
+        "summary": "List providers",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/providers/{name}": {
+      "get": {
+        "description": "The same information as GET /providers for one provider. Makes no provider request.",
+        "operationId": "provider_providers__name__get",
+        "parameters": [
+          {
+            "description": "Provider name from GET /providers.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "description": "Provider name from GET /providers.",
+              "examples": [
+                "tadas",
+                "esm"
+              ],
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "auth": "none",
+                  "auth_required_for": [],
+                  "display_name": "AFAD TADAS",
+                  "fetch_limit": 10,
+                  "formats": [
+                    "asc2: ZIP with one ESM style ASCII file per component"
+                  ],
+                  "health": {
+                    "checks": [
+                      {
+                        "duration_ms": 589.0,
+                        "name": "healthcheck",
+                        "passed": true
+                      },
+                      {
+                        "duration_ms": 1048.0,
+                        "name": "search",
+                        "passed": true
+                      },
+                      {
+                        "duration_ms": 3756.0,
+                        "name": "fetch",
+                        "passed": true
+                      }
+                    ],
+                    "kind": "live",
+                    "last_checked": "2026-10-21T03:17:42Z",
+                    "last_ok": "2026-10-21T03:17:42Z",
+                    "manifest_last_verified": "2026-10-21",
+                    "provider": "tadas",
+                    "seisgate_version": "0.1.0",
+                    "state": "ok"
+                  },
+                  "homepage": "https://tadas.afad.gov.tr",
+                  "kind": "live",
+                  "known_limits": [
+                    "Guest access: at most 10 records per download request ..."
+                  ],
+                  "last_verified": "2026-10-21",
+                  "name": "tadas",
+                  "operations": [
+                    "search",
+                    "fetch"
+                  ],
+                  "status": "ok",
+                  "supported_query_fields": [
+                    "start_time",
+                    "end_time",
+                    "min_magnitude",
+                    "max_magnitude",
+                    "min_distance_km",
+                    "max_distance_km"
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderInfo"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_not_found",
+                  "detail": "Unknown provider name (a seisgate level error, not an upstream one).",
+                  "error": "ProviderNotFound",
+                  "message": "Unknown provider",
+                  "user_action": "Use a provider name from GET /providers."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_not_found` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "One provider",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/records/{provider}/{record_id}": {
+      "get": {
+        "description": "Downloads one record through the provider and returns it as a canonical Record: metadata, components with explicit units, and the provenance of what the provider already did to it. Credentials: per request, for providers that need them on fetch (ESM: account or X-Provider-Token). One download per call; no record is cached or stored.",
+        "operationId": "record_records__provider___record_id__get",
+        "parameters": [
+          {
+            "description": "Provider name from GET /providers.",
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "description": "Provider name from GET /providers.",
+              "examples": [
+                "tadas",
+                "esm"
+              ],
+              "title": "Provider",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The provider's record id, as its search returns it (provider_record_id).",
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "description": "The provider's record id, as its search returns it (provider_record_id).",
+              "examples": [
+                "20230206013000_9901",
+                "SYN-20230206_0000001.XX.9901..HN.MP"
+              ],
+              "title": "Record Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-username",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Username"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-password",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Password"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "components": [
+                    {
+                      "component": "H1",
+                      "dt": 0.01,
+                      "original_channel": "HNN",
+                      "units": "cm/s2",
+                      "values": [
+                        0.194315,
+                        0.220587,
+                        0.191515
+                      ]
+                    }
+                  ],
+                  "metadata": {
+                    "event_time": "2023-02-06T01:30:00Z",
+                    "magnitude": 7.6,
+                    "magnitude_type": "Mw",
+                    "provider": "tadas",
+                    "provider_record_id": "20230206013000_9901",
+                    "raw": {
+                      "PROCESSING": "Automatic Paolucci et al., 2011"
+                    },
+                    "station_code": "9901"
+                  },
+                  "processing": [
+                    {
+                      "operation": "filter",
+                      "parameters": {
+                        "high_cut_hz": 35.0,
+                        "low_cut_hz": 0.04,
+                        "order": 1,
+                        "type": "butterworth"
+                      },
+                      "source": "provider"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "unsupported_parameter",
+                  "detail": "A query field or option the provider (or seisgate) does not support.",
+                  "error": "UnsupportedParameter",
+                  "message": "Unsupported parameter",
+                  "provider": "tadas",
+                  "user_action": "Remove the parameter, or use one listed in GET /providers/{name} (supported_query_fields)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `unsupported_parameter` (docs/api.md#error-dictionary)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_auth_required",
+                  "detail": "The provider needs the user's credentials for this operation and none were sent.",
+                  "error": "ProviderAuthRequired",
+                  "message": "Provider credentials required",
+                  "provider": "tadas",
+                  "user_action": "Send your own provider account with this request: X-Provider-Username and X-Provider-Password, or X-Provider-Token where the provider accepts one."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_auth_required`, `provider_auth_failed` (docs/api.md#error-dictionary)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_not_found",
+                  "detail": "Unknown provider name (a seisgate level error, not an upstream one).",
+                  "error": "ProviderNotFound",
+                  "message": "Unknown provider",
+                  "user_action": "Use a provider name from GET /providers."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_not_found`, `record_not_found`, `record_not_downloadable` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_rate_limited",
+                  "detail": "The provider refused the request because of its rate limit or quota (HTTP 429).",
+                  "error": "ProviderRateLimited",
+                  "message": "Provider rate limit reached",
+                  "provider": "tadas",
+                  "retry_after": 30.0,
+                  "user_action": "Wait at least retry_after seconds (the Retry-After header) before asking this provider again; seisgate never retries a refusal."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_rate_limited` (docs/api.md#error-dictionary)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_unavailable",
+                  "detail": "The provider is unreachable, timed out or answered a server error (5xx).",
+                  "error": "ProviderUnavailable",
+                  "message": "Provider unavailable",
+                  "provider": "tadas",
+                  "user_action": "The provider is down or slow; try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_unavailable`, `provider_changed` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "Fetch one record",
+        "tags": [
+          "records"
+        ]
+      }
+    },
+    "/scale": {
+      "post": {
+        "description": "One constant factor (no spectral matching) that fits the record's 5 % PSA to the target over 0.2 Tp-1.5 Tp or an explicit range: 2D one component, 3D both horizontals by SRSS against 1.3 x target (TBDY 2018 2.5.2.1). The record is uploaded (Record JSON or AT2 text) or fetched from a provider (one download; credentials per request). output: factor (default), record (the scaled Record with a 'scale' step) or at2.",
+        "operationId": "scale_scale_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-provider-username",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Username"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-password",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Password"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "provider_record": {
+                  "summary": "Fetch a TADAS record and scale it (3D)",
+                  "value": {
+                    "analysis": "3D",
+                    "provider": "tadas",
+                    "record_id": "20230206013000_9901",
+                    "target": {
+                      "sd1": 0.5,
+                      "sds": 1.2
+                    },
+                    "tp": 1.0
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/ScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "components": [
+                    "H1",
+                    "H2"
+                  ],
+                  "scale": {
+                    "factor": 1.045,
+                    "method": "lsq",
+                    "misfit": 0.128,
+                    "n_periods": 50,
+                    "period_range": [
+                      0.2,
+                      1.5
+                    ],
+                    "srss": true,
+                    "target_ratio": 1.3
+                  },
+                  "target": {
+                    "SD1": 0.5,
+                    "SDS": 1.2
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ScaleResponse"
+                }
+              },
+              "application/zip": {},
+              "text/plain": {}
+            },
+            "description": "Factor, or the scaled record (JSON or AT2)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "unsupported_parameter",
+                  "detail": "A query field or option the provider (or seisgate) does not support.",
+                  "error": "UnsupportedParameter",
+                  "message": "Unsupported parameter",
+                  "provider": "tadas",
+                  "user_action": "Remove the parameter, or use one listed in GET /providers/{name} (supported_query_fields)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `unsupported_parameter`, `processing_error`, `already_processed`, `limit_exceeded` (docs/api.md#error-dictionary)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_auth_required",
+                  "detail": "The provider needs the user's credentials for this operation and none were sent.",
+                  "error": "ProviderAuthRequired",
+                  "message": "Provider credentials required",
+                  "provider": "tadas",
+                  "user_action": "Send your own provider account with this request: X-Provider-Username and X-Provider-Password, or X-Provider-Token where the provider accepts one."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_auth_required`, `provider_auth_failed` (docs/api.md#error-dictionary)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_not_found",
+                  "detail": "Unknown provider name (a seisgate level error, not an upstream one).",
+                  "error": "ProviderNotFound",
+                  "message": "Unknown provider",
+                  "user_action": "Use a provider name from GET /providers."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_not_found`, `record_not_found`, `record_not_downloadable` (docs/api.md#error-dictionary)."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "payload_too_large",
+                  "detail": "A request body or upload above the documented size limit.",
+                  "error": "PayloadTooLarge",
+                  "message": "Request body or upload too large",
+                  "user_action": "Send a smaller body or file (see docs/api.md, Guards and limits)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `payload_too_large` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_rate_limited",
+                  "detail": "The provider refused the request because of its rate limit or quota (HTTP 429).",
+                  "error": "ProviderRateLimited",
+                  "message": "Provider rate limit reached",
+                  "provider": "tadas",
+                  "retry_after": 30.0,
+                  "user_action": "Wait at least retry_after seconds (the Retry-After header) before asking this provider again; seisgate never retries a refusal."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_rate_limited` (docs/api.md#error-dictionary)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_unavailable",
+                  "detail": "The provider is unreachable, timed out or answered a server error (5xx).",
+                  "error": "ProviderUnavailable",
+                  "message": "Provider unavailable",
+                  "provider": "tadas",
+                  "user_action": "The provider is down or slow; try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_unavailable`, `provider_changed` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "Amplitude scale factor for one record",
+        "tags": [
+          "selection",
+          "selection"
+        ]
+      }
+    },
+    "/search/{provider}": {
+      "get": {
+        "description": "Query parameters are SearchQuery fields (times in ISO 8601, UTC). A field the provider does not list in supported_query_fields is refused with 400 unsupported_parameter, never silently ignored. Credentials (X-Provider-* headers) are needed only where the provider's auth_required_for includes search; they are used for this request only. Provider limits apply as listed in GET /providers; refusals pass through unchanged. Example: GET /search/tadas?start_time=2023-02-06T01:00:00Z&end_time=2023-02-06T02:00:00Z&min_magnitude=7.5&max_distance_km=25",
+        "operationId": "search_search__provider__get",
+        "parameters": [
+          {
+            "description": "Provider name from GET /providers.",
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "description": "Provider name from GET /providers.",
+              "examples": [
+                "tadas",
+                "esm"
+              ],
+              "title": "Provider",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_time",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_time",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_magnitude",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Magnitude"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_magnitude",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Magnitude"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_distance_km",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Distance Km"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_distance_km",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Distance Km"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_vs30",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Vs30"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_vs30",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Vs30"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station_code",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station Code"
+            }
+          },
+          {
+            "in": "query",
+            "name": "event_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Event Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_lat",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Lat"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_lat",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Lat"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_lon",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Lon"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_lon",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Lon"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-username",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Username"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-password",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Password"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "provider_notes": [
+                    "Filters applied server side by TADAS: ..."
+                  ],
+                  "records": [
+                    {
+                      "epicentral_distance_km": 12.5,
+                      "event_id": "90001",
+                      "event_time": "2023-02-06T01:30:00Z",
+                      "magnitude": 7.6,
+                      "magnitude_type": "Mw",
+                      "provider": "tadas",
+                      "provider_record_id": "20230206013000_9901",
+                      "raw": {
+                        "pga": 468.948529
+                      },
+                      "station_code": "9901"
+                    }
+                  ],
+                  "total": 1,
+                  "truncated": false
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "unsupported_parameter",
+                  "detail": "A query field or option the provider (or seisgate) does not support.",
+                  "error": "UnsupportedParameter",
+                  "message": "Unsupported parameter",
+                  "provider": "tadas",
+                  "user_action": "Remove the parameter, or use one listed in GET /providers/{name} (supported_query_fields)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `unsupported_parameter` (docs/api.md#error-dictionary)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_auth_required",
+                  "detail": "The provider needs the user's credentials for this operation and none were sent.",
+                  "error": "ProviderAuthRequired",
+                  "message": "Provider credentials required",
+                  "provider": "tadas",
+                  "user_action": "Send your own provider account with this request: X-Provider-Username and X-Provider-Password, or X-Provider-Token where the provider accepts one."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_auth_required`, `provider_auth_failed` (docs/api.md#error-dictionary)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_not_found",
+                  "detail": "Unknown provider name (a seisgate level error, not an upstream one).",
+                  "error": "ProviderNotFound",
+                  "message": "Unknown provider",
+                  "user_action": "Use a provider name from GET /providers."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_not_found` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_rate_limited",
+                  "detail": "The provider refused the request because of its rate limit or quota (HTTP 429).",
+                  "error": "ProviderRateLimited",
+                  "message": "Provider rate limit reached",
+                  "provider": "tadas",
+                  "retry_after": 30.0,
+                  "user_action": "Wait at least retry_after seconds (the Retry-After header) before asking this provider again; seisgate never retries a refusal."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_rate_limited` (docs/api.md#error-dictionary)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_unavailable",
+                  "detail": "The provider is unreachable, timed out or answered a server error (5xx).",
+                  "error": "ProviderUnavailable",
+                  "message": "Provider unavailable",
+                  "provider": "tadas",
+                  "user_action": "The provider is down or slow; try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_unavailable`, `provider_changed` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "Search one provider",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/select": {
+      "post": {
+        "description": "Searches the providers with the metadata prefilter, ranks candidates by closeness to the scenario, fetches at most the fetch budget per provider (never above the provider's documented fetch_limit; TADAS guest: 10), computes 5 % PSA, scales each record and assembles the set under the TBDY 2018 rules (2.5.1.3: at least 11, at most 3 per earthquake; 2.5.2.1 spectrum rule). Provider refusals are reported in the result and never retried; a partial set is returned with status 'insufficient set'. download: at2 returns a ZIP of the scaled records with manifest.json. Credentials per request. As multipart/form-data the request also takes uploaded_records: PEER time series ZIPs you downloaded yourself; their records join the candidate pool as provider 'peer' with the prefilter applied locally and no fetch budget (no provider is called for them). providers may then be empty. A ZIP of up to a few dozen records is the intended size; PEER gives no epicentral distance or origin time, so distance and time prefilters drop PEER records.",
+        "operationId": "select_records_select_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-provider-username",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Username"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-password",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Password"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-provider-token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Provider-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "tadas_3d": {
+                  "summary": "A 3D selection from TADAS",
+                  "value": {
+                    "analysis": "3D",
+                    "fetch_budget": 10,
+                    "prefilter": {
+                      "end_time": "2023-02-06T23:59:59Z",
+                      "max_distance_km": 60.0,
+                      "max_magnitude": 8.0,
+                      "min_magnitude": 7.0,
+                      "start_time": "2023-02-06T00:00:00Z"
+                    },
+                    "providers": [
+                      "tadas"
+                    ],
+                    "set_size": 11,
+                    "target": {
+                      "sd1": 0.5,
+                      "sds": 1.2
+                    },
+                    "tp": 1.0
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/SelectRequest"
+              }
+            },
+            "multipart/form-data": {
+              "example": {
+                "request": "{\"target\": {\"sds\": 1.2, \"sd1\": 0.5}, \"tp\": 1.0, \"providers\": []}",
+                "uploaded_records": [
+                  "(binary: UnscaledAccRecord12345.zip)"
+                ]
+              },
+              "schema": {
+                "properties": {
+                  "request": {
+                    "description": "SelectRequest as JSON text; providers may be []",
+                    "type": "string"
+                  },
+                  "uploaded_provider": {
+                    "default": "peer",
+                    "description": "Import provider of the archives",
+                    "type": "string"
+                  },
+                  "uploaded_records": {
+                    "description": "Archives you downloaded from an import provider (PEER time series ZIPs); their records join the candidate pool, no fetch",
+                    "items": {
+                      "format": "binary",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "request"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "analysis": "3D",
+                  "common_factor": 1.3298,
+                  "notes": [
+                    "tadas: fetch budget 10 is smaller than the set size 11; ..."
+                  ],
+                  "period_range": [
+                    0.2,
+                    1.5
+                  ],
+                  "provider_calls": {
+                    "tadas": {
+                      "fetch": 10,
+                      "fetch_budget": 10,
+                      "fetch_limit": 10,
+                      "search": 1
+                    }
+                  },
+                  "provider_errors": [
+                    "tadas fetch 20230206013000_9917: RecordNotDownloadable: ..."
+                  ],
+                  "selected": [
+                    {
+                      "components": [
+                        "H1",
+                        "H2"
+                      ],
+                      "event_id": "90002",
+                      "final_factor": 1.39,
+                      "individual_factor": 1.045,
+                      "misfit": 0.128,
+                      "provider": "tadas",
+                      "record_id": "20230206120000_9929",
+                      "within_bounds": true
+                    }
+                  ],
+                  "set_size": 11,
+                  "status": "insufficient set"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SelectionResult"
+                }
+              },
+              "application/zip": {}
+            },
+            "description": "The SelectionResult, or with download=at2 a ZIP."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "unsupported_parameter",
+                  "detail": "A query field or option the provider (or seisgate) does not support.",
+                  "error": "UnsupportedParameter",
+                  "message": "Unsupported parameter",
+                  "provider": "tadas",
+                  "user_action": "Remove the parameter, or use one listed in GET /providers/{name} (supported_query_fields)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `unsupported_parameter`, `processing_error`, `already_processed`, `limit_exceeded`, `import_invalid` (docs/api.md#error-dictionary)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_auth_required",
+                  "detail": "The provider needs the user's credentials for this operation and none were sent.",
+                  "error": "ProviderAuthRequired",
+                  "message": "Provider credentials required",
+                  "provider": "tadas",
+                  "user_action": "Send your own provider account with this request: X-Provider-Username and X-Provider-Password, or X-Provider-Token where the provider accepts one."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_auth_required`, `provider_auth_failed` (docs/api.md#error-dictionary)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_not_found",
+                  "detail": "Unknown provider name (a seisgate level error, not an upstream one).",
+                  "error": "ProviderNotFound",
+                  "message": "Unknown provider",
+                  "user_action": "Use a provider name from GET /providers."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_not_found` (docs/api.md#error-dictionary)."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "payload_too_large",
+                  "detail": "A request body or upload above the documented size limit.",
+                  "error": "PayloadTooLarge",
+                  "message": "Request body or upload too large",
+                  "user_action": "Send a smaller body or file (see docs/api.md, Guards and limits)."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `payload_too_large` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_rate_limited",
+                  "detail": "The provider refused the request because of its rate limit or quota (HTTP 429).",
+                  "error": "ProviderRateLimited",
+                  "message": "Provider rate limit reached",
+                  "provider": "tadas",
+                  "retry_after": 30.0,
+                  "user_action": "Wait at least retry_after seconds (the Retry-After header) before asking this provider again; seisgate never retries a refusal."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_rate_limited` (docs/api.md#error-dictionary)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "provider_unavailable",
+                  "detail": "The provider is unreachable, timed out or answered a server error (5xx).",
+                  "error": "ProviderUnavailable",
+                  "message": "Provider unavailable",
+                  "provider": "tadas",
+                  "user_action": "The provider is down or slow; try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `provider_unavailable`, `provider_changed` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "Select and scale a TBDY 2018 ground motion set",
+        "tags": [
+          "selection",
+          "selection"
+        ]
+      }
+    },
+    "/target-spectrum": {
+      "post": {
+        "description": "Ordinates in g of the TBDY 2018 horizontal elastic design spectrum (Eq. 2.2, from SDS and SD1 or from SS, S1 and site class via Tables 2.1 and 2.2) and of the vertical spectrum (Eq. 2.5; null beyond TLD, where the code does not define it), or of a user spectrum (log-log interpolation). The parameters are yours: seisgate does not call any hazard service. Site class ZF is refused (site specific analysis, 2.3.3.2). No provider is called.",
+        "operationId": "target_spectrum_target_spectrum_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "sds_sd1": {
+                  "summary": "From SDS and SD1",
+                  "value": {
+                    "periods": [
+                      0.0,
+                      1.0,
+                      8.0
+                    ],
+                    "target": {
+                      "sd1": 0.5,
+                      "sds": 1.2
+                    }
+                  }
+                },
+                "site_class": {
+                  "summary": "From SS, S1 and site class",
+                  "value": {
+                    "target": {
+                      "s1": 0.3,
+                      "site_class": "ZC",
+                      "ss": 1.0
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/TargetSpectrumRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "horizontal": [
+                    0.48,
+                    0.5,
+                    0.046875
+                  ],
+                  "periods": [
+                    0.0,
+                    1.0,
+                    8.0
+                  ],
+                  "target": {
+                    "SD1": 0.5,
+                    "SDS": 1.2,
+                    "TA": 0.0833,
+                    "TB": 0.4167,
+                    "TL": 6.0
+                  },
+                  "units": "g",
+                  "vertical": [
+                    0.384,
+                    0.1333,
+                    null
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/TargetSpectrumResponse"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "processing_error",
+                  "detail": "A processing request that cannot be carried out as asked (wrong units, bad parameters).",
+                  "error": "ProcessingError",
+                  "message": "Processing request cannot be carried out",
+                  "user_action": "Correct the request as the detail explains."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `processing_error`, `already_processed`, `unsupported_parameter`, `limit_exceeded` (docs/api.md#error-dictionary)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "request_invalid",
+                  "detail": "The request body or query does not match the route's schema.",
+                  "error": "RequestInvalid",
+                  "errors": [
+                    {
+                      "loc": [
+                        "body",
+                        "target",
+                        "sds"
+                      ],
+                      "msg": "Input should be greater than 0",
+                      "type": "greater_than"
+                    }
+                  ],
+                  "message": "Request does not match the schema",
+                  "provider": null,
+                  "retry_after": null,
+                  "user_action": "Fix the fields listed in `errors` (location, message); see the route in /docs."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Error codes: `request_invalid` (docs/api.md#error-dictionary)."
+          }
+        },
+        "summary": "TBDY 2018 or user target spectrum",
+        "tags": [
+          "selection",
+          "selection"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "Service health.",
+      "name": "system"
+    },
+    {
+      "description": "Registered providers: authentication, supported search fields, documented limits and the date each adapter was last verified.",
+      "name": "providers"
+    },
+    {
+      "description": "Search one provider's catalogue with the common SearchQuery fields.",
+      "name": "search"
+    },
+    {
+      "description": "Fetch one record as a canonical Record.",
+      "name": "records"
+    },
+    {
+      "description": "Processing (units, baseline, filter, resample, integrate) and outputs (record, peaks, intensity measures, response spectra, AT2, CSV).",
+      "name": "process"
+    },
+    {
+      "description": "Import archives you downloaded from an import provider (PEER NGA-West2 time series ZIP) as canonical Records; seisgate never contacts the provider.",
+      "name": "import"
+    },
+    {
+      "description": "TBDY 2018 target spectra, amplitude scaling and bounded record selection.",
+      "name": "selection"
+    }
+  ]
+}

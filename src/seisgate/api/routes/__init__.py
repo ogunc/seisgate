@@ -1,0 +1,1 @@
+"""seisgate.api.routes package."""

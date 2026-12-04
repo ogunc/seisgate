@@ -1,0 +1,8 @@
+# Container files must keep LF line endings (line continuations in the Dockerfile).
+Dockerfile text eol=lf
+compose.yaml text eol=lf
+.dockerignore text eol=lf
+# Shell scripts run on Linux runners.
+*.sh text eol=lf
+# Fixture bodies are compared byte for byte.
+tests/fixtures/** -text

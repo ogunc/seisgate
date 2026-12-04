@@ -1,0 +1,31 @@
+# docker compose up --build   then   curl http://localhost:8000/health
+# Provider credentials are never configured here: callers send their own with each request
+# (X-Provider-Username / X-Provider-Password / X-Provider-Token).
+services:
+  seisgate:
+    build: .
+    image: seisgate:latest
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      # Guards and limits (docs/api.md#guards-and-limits); defaults shown.
+      # SEISGATE_MAX_BODY_BYTES: "1048576"
+      # SEISGATE_MAX_UPLOAD_BYTES: "52428800"
+      # SEISGATE_MAX_OPERATIONS: "20"
+      # SEISGATE_MAX_PERIODS: "1000"
+      # SEISGATE_MIN_PERIOD_S: "0.005"
+      # SEISGATE_MAX_DAMPING: "0.5"
+      # SEISGATE_MAX_FETCH_TOTAL: "50"
+      # SEISGATE_PROVIDER_TIMEOUT_S: "30"
+      # SEISGATE_CORS_ORIGINS: "https://your-frontend.example"
+      # SEISGATE_TADAS_GUEST_PASSWORD: override only if AFAD ships a new public guest password
+      # Provider status for /providers (docs/api.md#provider-status): the file written by
+      # `seisgate doctor`, e.g. the one published nightly on the provider-status branch.
+      SEISGATE_PROVIDER_STATUS_FILE: /status/providers.json
+      # SEISGATE_PROVIDER_STATUS_CACHE_S: "60"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      # Read only; update ./status/providers.json on the host on your own schedule. Without the
+      # file every provider reports status "unknown".
+      - ./status:/status:ro

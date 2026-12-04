@@ -1,0 +1,14 @@
+{
+  "provider": "dummy",
+  "name": "record_DUMMY-0001.csv",
+  "method": "GET",
+  "url": "https://dummy.seisgate.invalid/records/DUMMY-0001.csv",
+  "status": 200,
+  "headers": {
+    "content-type": "text/csv"
+  },
+  "recorded_at": "2026-10-21T00:00:00+00:00",
+  "synthetic": true,
+  "parse_hint": "csv",
+  "data": "synthetic"
+}

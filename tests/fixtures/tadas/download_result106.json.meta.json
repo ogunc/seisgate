@@ -1,0 +1,17 @@
+{
+  "provider": "tadas",
+  "name": "download_result106.json",
+  "method": "POST",
+  "url": "https://ivmeprocessguest.afad.gov.tr/ExportData",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "recorded_at": "2026-10-21T00:00:00+00:00",
+  "synthetic": true,
+  "replay": false,
+  "note": "Built by hand from the response shape observed live in P5 (2026-10-21): ExportData answered HTTP 200 with the JSON body {\"Result\": 106} for 20230206011732_4626, _4620 and _4619, records the search had just returned. P5 kept the normalized SelectionResult, not the raw body, so this file reproduces the shape seisgate reported (detail '... (Result 106)'), not the exact bytes. Not replayed by offline_upstream (it shares the ExportData URL with record_one.zip).",
+  "data": "synthetic",
+  "layout_from": "2026-10-21T00:00:00+00:00",
+  "reason": "the raw body was not kept, only the shape of the answer is known"
+}
