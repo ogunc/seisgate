@@ -28,7 +28,7 @@ seisgate is an open source Python API and CLI that retrieves strong motion earth
 - Do not self-certify: work is done when the full offline suite and lint pass, not when the changed test passes.
 - Stop conditions: tests green, roadmap ticked, `git status` clean. Do not leave servers or background tasks running at the end of a session.
 - When stuck on a provider, record a fresh response into the private folder first (see below), regenerate the synthetic fixtures and let the failing test drive the fix.
-- Changelog: a user facing change adds a line under Unreleased in `CHANGELOG.md` (today the `0.1.0 - Unreleased` entry; after a release, a new `## [Unreleased]` heading above it). Keep the community files (CONTRIBUTING, SECURITY, templates, CITATION.cff) consistent with the rules here when a rule changes.
+- Changelog: a user facing change adds a line under Unreleased in `CHANGELOG.md` (the `## [Unreleased]` heading above the latest release). Keep the community files (CONTRIBUTING, SECURITY, templates, CITATION.cff) consistent with the rules here when a rule changes.
 - Push policy: push `main` after each committed step (`git push origin main`). Never force push and never rewrite published history without an explicit instruction.
 
 ## Binding constraints

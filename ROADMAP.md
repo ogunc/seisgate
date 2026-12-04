@@ -2,13 +2,14 @@
 
 ## Status
 
-seisgate 0.1.0 is the first public release. Done: the TADAS and ESM live adapters, the PEER
-NGA-West2 import provider, the processing core (units, baseline, filter, resample, integration,
-intensity measures, response spectra, export), TBDY 2018 selection and amplitude scaling, the
-hardened HTTP API and CLI, and the nightly provider health check. Next: CESMD, GeoNet and K-NET
-adapters, an event catalogue endpoint and a PyPI release (see Later). The AFAD TADAS service has
-been unreachable since 2026-11-13 (a provider outage); seisgate reports it as broken until AFAD
-is back.
+seisgate 0.1.0, the first public release, was tagged and released on 2026-12-04. Done: the TADAS
+and ESM live adapters, the PEER NGA-West2 import provider, the processing core (units, baseline,
+filter, resample, integration, intensity measures, response spectra, export), TBDY 2018
+selection and amplitude scaling, the hardened HTTP API and CLI, and the nightly provider health
+check. Next: CESMD, GeoNet and K-NET adapters, an event catalogue endpoint and a PyPI release
+(see Later). ESM was verified live on 2026-12-04. The AFAD TADAS service has been unreachable
+since 2026-11-13 (a provider outage, last checked 2026-12-04); seisgate reports it as broken
+until AFAD is back.
 
 This file records the history of the work phase by phase; [CHANGELOG.md](CHANGELOG.md) lists
 the user facing changes per release.
@@ -112,7 +113,7 @@ the user facing changes per release.
 - [x] P8.5e Adapter comment lines with real identifiers; workflow action versions
 - [x] P8.5b Brand assets: logo (SVG), wordmark lockups, favicon, social preview, README header, organized under assets/brand
 - [x] P8.6 All providers re-verified live where reachable (2026-12-04): ESM ok (healthcheck, search and fetch), TADAS still unreachable (provider outage since 2026-11-13)
-- [ ] P8.7 Tag v0.1.0 and go-public checklist
+- [x] P8.7 Tag v0.1.0 and GitHub release; repository made public by the maintainer
 
 ## Later
 - [ ] CESMD adapter

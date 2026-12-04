@@ -7,7 +7,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). B
 API, the CLI and the record model may change between minor versions; error `code` values are
 the stable contract.
 
-## [0.1.0] - Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-04
 
 First public release.
 
@@ -89,4 +91,5 @@ First public release.
 - Request sizes, operation counts, period grids and fetch budgets are bounded by the guards and
   limits documented in [docs/api.md](docs/api.md#guards-and-limits).
 
+[Unreleased]: https://github.com/ogunc/seisgate/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/ogunc/seisgate/releases/tag/v0.1.0
