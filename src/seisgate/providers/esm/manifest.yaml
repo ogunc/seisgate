@@ -43,5 +43,5 @@ formats:
   - "asdf: ASDF/HDF5 volume, the eventdata default (format=hdf5)"
   - "miniseed: ZIP of MiniSEED files (format=mseed)"
   - "sac: ZIP of SAC files (format=sac)"
-last_verified: 2026-10-21
+last_verified: 2026-12-04
 fixtures_dir: tests/fixtures/esm

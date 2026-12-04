@@ -80,7 +80,7 @@ First public release.
 ### Known limitations
 
 - The AFAD TADAS service has been unreachable since 13 November 2026 (a provider outage,
-  confirmed from a browser on 1 December 2026). seisgate reports TADAS as broken through
+  confirmed from a browser on 1 December 2026; last checked 4 December 2026). seisgate reports TADAS as broken through
   `seisgate doctor` and `/providers` until AFAD's service is back.
 - PEER NGA-West2 is import only: its sign-in is behind a CAPTCHA, so you download the ZIP
   yourself.

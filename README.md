@@ -46,13 +46,13 @@ What seisgate is not:
 | Provider | Kind | What | Auth | Limits | Manifest last verified |
 |----------|------|------|------|--------|------------------------|
 | AFAD TADAS (`tadas`) | live | Turkish strong motion network; search and download (asc2) | none (AFAD's public guest login) | guest: at most 10 records per download request; no published rate figures | 2026-10-21 |
-| ESM (`esm`) | live | Engineering Strong Motion database (ORFEUS / INGV); search (flatfile) and download (eventdata, DYNA 1.2) | search open; download needs your ESM account or your ESM token | eventdata: at most 1000 data per request; no published rate limits | 2026-10-21 |
+| ESM (`esm`) | live | Engineering Strong Motion database (ORFEUS / INGV); search (flatfile) and download (eventdata, DYNA 1.2) | search open; download needs your ESM account or your ESM token | eventdata: at most 1000 data per request; no published rate limits | 2026-12-04 |
 | PEER NGA-West2 (`peer`) | import | you download the time series ZIP from PEER in your browser; seisgate imports it (`POST /import/peer`, `seisgate import peer`) | none in seisgate (your PEER account stays with you) | PEER's: about 200 records per two weeks, 400 per month | 2026-10-22 |
 
 **Status (December 2026):** the AFAD TADAS service has been unreachable since 13 November 2026,
-a provider outage (confirmed from a browser on 1 December 2026). seisgate reports TADAS as
-broken through `seisgate doctor` and `GET /providers` until AFAD's service is back. ESM search
-was verified live on 1 December 2026, ESM download on 10 November 2026.
+a provider outage (confirmed from a browser on 1 December 2026; last checked 4 December 2026).
+seisgate reports TADAS as broken through `seisgate doctor` and `GET /providers` until AFAD's
+service is back. ESM search and download were verified live on 4 December 2026.
 
 A live provider is searched and fetched by seisgate. An import provider is not contacted at
 all: PEER's sign-in requires a Cloudflare CAPTCHA, which seisgate does not work around, so you

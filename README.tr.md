@@ -45,9 +45,10 @@ seisgate şunlar değildir:
 | PEER NGA-West2 (`peer`) | içe aktarma | ZIP dosyasını PEER'den tarayıcınızla siz indirirsiniz; seisgate onu içe aktarır | seisgate'te yok (PEER hesabınız sizde kalır) | PEER'in kendi sınırları: iki haftada yaklaşık 200, ayda 400 kayıt |
 
 **Durum (Aralık 2026):** AFAD TADAS hizmetine 13 Kasım 2026'dan beri erişilemiyor; bu bir
-sağlayıcı kesintisidir (1 Aralık 2026'da tarayıcıdan da doğrulandı). AFAD'ın hizmeti geri
-gelene kadar seisgate, TADAS'ı `seisgate doctor` ve `GET /providers` üzerinden "broken" olarak
-bildirir. ESM araması 1 Aralık 2026'da canlı olarak doğrulandı.
+sağlayıcı kesintisidir (1 Aralık 2026'da tarayıcıdan da doğrulandı; son kontrol 4 Aralık 2026).
+AFAD'ın hizmeti geri gelene kadar seisgate, TADAS'ı `seisgate doctor` ve `GET /providers`
+üzerinden "broken" olarak bildirir. ESM araması ve indirmesi 4 Aralık 2026'da canlı olarak
+doğrulandı.
 
 PEER'in oturum açma sayfası bir CAPTCHA arkasındadır ve seisgate bunu aşmaya çalışmaz; bu yüzden
 PEER'e hiç bağlanmaz. İçe aktarılan kayıtlar diğerleri gibi işlenir, spektrumu hesaplanır ve

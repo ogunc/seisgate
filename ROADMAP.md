@@ -111,7 +111,7 @@ the user facing changes per release.
 - [x] P8.5d Public-reader cleanup of README, docs, ROADMAP and CLAUDE.md; Turkish README
 - [x] P8.5e Adapter comment lines with real identifiers; workflow action versions
 - [x] P8.5b Brand assets: logo (SVG), wordmark lockups, favicon, social preview, README header, organized under assets/brand
-- [ ] P8.6 All providers re-verified live, last_verified bumped, the TADAS breakage issue closed
+- [x] P8.6 All providers re-verified live where reachable (2026-12-04): ESM ok (healthcheck, search and fetch), TADAS still unreachable (provider outage since 2026-11-13)
 - [ ] P8.7 Tag v0.1.0 and go-public checklist
 
 ## Later

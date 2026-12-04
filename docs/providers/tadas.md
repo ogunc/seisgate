@@ -17,8 +17,8 @@ client (`providers/afad/afad_api_client.py`, `afad_provider.py`, `processing/cri
 
 ## Current status
 
-The TADAS service has been unreachable since 2026-11-13; this was confirmed from a browser on
-2026-12-01. It is a provider outage, not an interface change: the adapter is unchanged.
+The TADAS service has been unreachable since 2026-11-13, last checked 2026-12-04; this was
+confirmed from a browser on 2026-12-01. It is a provider outage, not an interface change: the adapter is unchanged.
 `seisgate doctor` and `/providers` report TADAS as broken (failing healthcheck) until the service
 answers again. See
 [Healthcheck failure](../runbook-provider-change.md#healthcheck-failure-endpoint-moved) in the
@@ -301,7 +301,8 @@ the shortest record in the result (`smoke_record_id`, by T90). Five requests in 
 - 2026-10-21: during one bounded live selection, ExportData answered three records that the
   search had just returned with HTTP 200 and `{"Result": 106}`. The raw body was not kept;
   `download_result106.json` reproduces its shape.
-- 2026-11-13 onwards: the service is unreachable; confirmed from a browser on 2026-12-01 (see
+- 2026-11-13 onwards: the service is unreachable; confirmed from a browser on 2026-12-01, last
+  checked 2026-12-04 (see
   [Current status](#current-status)). Nothing has been re-recorded since 2026-10-21.
 
 ## How to re-record fixtures when TADAS changes

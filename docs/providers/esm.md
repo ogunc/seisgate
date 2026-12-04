@@ -16,8 +16,8 @@ Dates are in [How it was verified](#how-it-was-verified).
 
 ## Current status
 
-- Search (flatfile, open): verified live on 2026-12-01.
-- Download (token flow and eventdata): last verified live on 2026-11-10.
+- Search (flatfile, open): verified live on 2026-12-04.
+- Download (token flow and eventdata): verified live on 2026-12-04.
 
 ## Services
 
@@ -606,6 +606,8 @@ only after a network failure.
   smoke test (healthcheck, search, fetch) passed.
 - 2026-11-10: download (token flow and eventdata) last verified live.
 - 2026-12-01: search verified live.
+- 2026-12-04: healthcheck, search and download (token flow and eventdata) verified live with
+  `seisgate doctor --live`.
 
 ## Re-recording fixtures
 
