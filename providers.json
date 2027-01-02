@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-01T10:57:14.813550Z",
+  "generated_at": "2027-01-02T10:14:12.126282Z",
   "providers": {
     "esm": {
       "checks": [
         {
-          "duration_ms": 750.4,
+          "duration_ms": 672.1,
           "error_code": null,
           "message": null,
           "name": "healthcheck",
           "passed": true
         },
         {
-          "duration_ms": 3825.4,
+          "duration_ms": 3804.3,
           "error_code": null,
           "message": null,
           "name": "search",
           "passed": true
         },
         {
-          "duration_ms": 1913.6,
+          "duration_ms": 1944.8,
           "error_code": null,
           "message": null,
           "name": "fetch",
@@ -28,8 +28,8 @@
       "detecting_fixture": null,
       "failing_check": null,
       "kind": "live",
-      "last_checked": "2027-01-01T10:57:11.803043Z",
-      "last_ok": "2027-01-01T10:57:11.803043Z",
+      "last_checked": "2027-01-02T10:14:10.103944Z",
+      "last_ok": "2027-01-02T10:14:10.103944Z",
       "manifest_last_verified": "2026-12-04",
       "note": null,
       "provider": "esm",
@@ -49,8 +49,8 @@
       "detecting_fixture": null,
       "failing_check": null,
       "kind": "import",
-      "last_checked": "2027-01-01T10:57:11.805938Z",
-      "last_ok": "2027-01-01T10:57:11.805938Z",
+      "last_checked": "2027-01-02T10:14:10.108666Z",
+      "last_ok": "2027-01-02T10:14:10.108666Z",
       "manifest_last_verified": "2026-10-22",
       "note": "import provider, no live endpoint; not live checked",
       "provider": "peer",
@@ -60,7 +60,7 @@
     "tadas": {
       "checks": [
         {
-          "duration_ms": 3006.6,
+          "duration_ms": 2016.4,
           "error_code": null,
           "message": "healthcheck down: tadas request failed: ReadError",
           "name": "healthcheck",
@@ -70,7 +70,7 @@
       "detecting_fixture": null,
       "failing_check": "healthcheck",
       "kind": "live",
-      "last_checked": "2027-01-01T10:57:14.813534Z",
+      "last_checked": "2027-01-02T10:14:12.126261Z",
       "last_ok": null,
       "manifest_last_verified": "2026-10-21",
       "note": null,
